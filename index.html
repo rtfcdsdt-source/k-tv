@@ -72,6 +72,50 @@
     overflow: hidden; background: #1a1a1a; border: 1px solid #2a2a2a;
   }
   .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* Rotate chip (Fashion Goals jaisa): chaudi film par upar-left,
+     kaala button, laal bilkul nahi. Zoom wala gola button sirf
+     Rotate ke baad aata hai, uspar sirf nishan hai, shabd nahi. */
+  .rotate-btn {
+    position: absolute; top: 8px; left: 8px; z-index: 4;
+    display: flex; align-items: center; gap: 6px; height: 40px;
+    padding: 0 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(0,0,0,.62); color: #fff;
+    font-size: 13px; font-weight: 700; font-family: inherit;
+  }
+  .rotate-btn svg { width: 18px; height: 18px; display: block; flex: none; }
+  .rotate-btn:active { background: rgba(0,0,0,.88); }
+  .rotate-btn[hidden] { display: none; }
+  .fit-btn {
+    position: absolute; top: 8px; left: 128px; z-index: 4;
+    display: flex; align-items: center; justify-content: center;
+    height: 40px; width: 40px; padding: 0; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(0,0,0,.62); color: #fff; font-family: inherit;
+  }
+  .fit-btn svg { width: 18px; height: 18px; display: block; flex: none; }
+  .fit-btn:active { background: rgba(0,0,0,.88); }
+  .fit-btn[hidden] { display: none; }
+  .fit-toast {
+    position: absolute; left: 50%; top: 50%; z-index: 5; pointer-events: none;
+    transform: translate(-50%,-50%);
+    background: rgba(18,18,18,.85); color: #fff; border-radius: 12px;
+    padding: 13px 26px; font-size: 25px; font-weight: 700; letter-spacing: .3px;
+    opacity: 0; transition: opacity .18s ease; white-space: nowrap;
+  }
+  .fit-toast.on { opacity: 1; }
+  /* CSS wala ghumav: jab asli fullscreen / landscape lock na mile,
+     frame khud 90 degree ghum kar poori screen jaisa ho jata hai.
+     Button frame ke andar hain, isliye saath ghumte hain. */
+  .player.rotated {
+    position: fixed; top: 50%; left: 50%; z-index: 80;
+    width: 100vh; width: 100dvh; height: 100vw; height: 100dvw;
+    transform: translate(-50%,-50%) rotate(90deg);
+    background: #000; border: 0; border-radius: 0; margin: 0; aspect-ratio: auto;
+  }
+  .player:fullscreen, .player:-webkit-full-screen {
+    background: #000; border: 0; border-radius: 0; aspect-ratio: auto;
+  }
   .player-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
   .player-title { font-size: 19px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
   .player-sub { font-size: 13.5px; color: #a8a8a8; margin-top: 3px; }
@@ -194,7 +238,15 @@
       </div>
       <button class="close-btn" id="playerClose" type="button" aria-label="Frame band karo">&#10005;</button>
     </div>
-    <div class="player" id="player"></div>
+    <div class="player" id="player">
+      <button class="rotate-btn" id="rotateBtn" type="button" hidden aria-label="Rotate video — watch in landscape">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Rotate</span>
+      </button>
+      <button class="fit-btn" id="fitBtn" type="button" hidden aria-label="Video size — Best fit, Fit screen, 16:9, 4:3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
+      <div class="fit-toast" id="fitToast" aria-hidden="true"></div>
+    </div>
   </section>
 
   <section class="episodes-wrap" id="episodesWrap" aria-live="polite">
@@ -251,6 +303,9 @@
   var player = document.getElementById("player");
   var playerTitle = document.getElementById("playerTitle");
   var playerSub = document.getElementById("playerSub");
+  var rotateBtn = document.getElementById("rotateBtn");
+  var fitBtn = document.getElementById("fitBtn");
+  var fitToast = document.getElementById("fitToast");
   var episodesWrap = document.getElementById("episodesWrap");
   var epSeriesName = document.getElementById("epSeriesName");
   var epSeriesSub = document.getElementById("epSeriesSub");
@@ -266,22 +321,191 @@
     return '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
   }
 
+  /* ---------- Rotate + zoom (Fashion Goals jaisa) ----------
+     Rotate sirf chaudi (16:9) film/episode par. Dabane par frame
+     landscape fullscreen hota hai; fullscreen ya landscape lock
+     na mile to frame khud CSS se 90 degree ghum jata hai.
+     Zoom wala gola button sirf Rotate ke baad dikhta hai; dabane
+     par Best fit -> Fit screen -> 16:9 -> 4:3 hota hai aur beech
+     me bade aksharon me naam dikhta hai. Video badle ya Rotate
+     band ho to wapas Best fit. */
+  var FIT_MODES = [
+    { id: "best", label: "Best fit" },
+    { id: "cover", label: "Fit screen" },
+    { id: "169", label: "16:9" },
+    { id: "43", label: "4:3" }
+  ];
+  var fitIdx = 0;
+  var fitToastTimer = 0;
+  var rotated = false;
+  var cssTurnPending = false;
+
+  function playerFrame() { return player.querySelector("iframe"); }
+  function fsElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+  function fitClear() {
+    player.style.height = "";
+    var f = playerFrame();
+    if (f) {
+      f.style.width = ""; f.style.height = "";
+      f.style.position = ""; f.style.left = ""; f.style.top = "";
+      f.style.aspectRatio = "";
+    }
+  }
+  function fitApply() {
+    var f = playerFrame();
+    if (!f) return;
+    var mode = FIT_MODES[fitIdx].id;
+    fitClear();
+    if (mode === "best") return;
+    var W = player.clientWidth, H = player.clientHeight;
+    if (!W || !H) return;
+    if (mode === "169" || mode === "43") {
+      var ar = mode === "169" ? 16 / 9 : 4 / 3;
+      var w, h;
+      if (W / H > ar) { h = H; w = H * ar; } else { w = W; h = W / ar; }
+      f.style.position = "absolute";
+      f.style.width = w + "px";
+      f.style.height = h + "px";
+      f.style.left = ((W - w) / 2) + "px";
+      f.style.top = ((H - h) / 2) + "px";
+      return;
+    }
+    /* Fit screen: tasveer frame ko poora bhare, kinare kat jayein */
+    var va = 16 / 9, iw, ih;
+    if (W / H > va) { iw = W; ih = W / va; } else { ih = H; iw = H * va; }
+    f.style.position = "absolute";
+    f.style.width = iw + "px";
+    f.style.height = ih + "px";
+    f.style.left = ((W - iw) / 2) + "px";
+    f.style.top = ((H - ih) / 2) + "px";
+  }
+  function fitReset() {
+    fitIdx = 0;
+    fitClear();
+    fitBtn.hidden = true;
+    fitToast.classList.remove("on");
+  }
+  function fitCycle() {
+    if (!rotated || !playerFrame()) return;
+    fitIdx = (fitIdx + 1) % FIT_MODES.length;
+    fitApply();
+    fitToast.textContent = FIT_MODES[fitIdx].label;
+    fitToast.classList.add("on");
+    clearTimeout(fitToastTimer);
+    fitToastTimer = setTimeout(function () { fitToast.classList.remove("on"); }, 900);
+  }
+  function rotateUnlock() {
+    if (screen.orientation && screen.orientation.unlock) {
+      try { screen.orientation.unlock(); } catch (e) {}
+    }
+  }
+  function rotateExit() {
+    rotated = false;
+    cssTurnPending = false;
+    player.classList.remove("rotated");
+    rotateUnlock();
+    fitReset();
+    if (fsElement() === player && document.exitFullscreen) {
+      var x = document.exitFullscreen();
+      if (x && x.catch) x.catch(function () {});
+    }
+  }
+  function rotateCssOn() {
+    if (!rotated) return;
+    if (fsElement()) {
+      cssTurnPending = true;
+      if (document.exitFullscreen) {
+        var x = document.exitFullscreen();
+        if (x && x.catch) x.catch(function () {});
+      }
+      setTimeout(function () {
+        cssTurnPending = false;
+        if (rotated) { player.classList.add("rotated"); fitApply(); }
+      }, 120);
+    } else {
+      player.classList.add("rotated");
+      fitApply();
+    }
+  }
+  function rotateToggle() {
+    if (rotated) { rotateExit(); return; }
+    if (!playerFrame()) return;
+    rotated = true;
+    fitBtn.hidden = false;
+    var req = player.requestFullscreen || player.webkitRequestFullscreen;
+    if (!req) { rotateCssOn(); return; }
+    var r;
+    try { r = req.call(player); } catch (e) { rotateCssOn(); return; }
+    function afterFs() {
+      if (!rotated) return;
+      if (!fsElement()) { rotateCssOn(); return; }
+      fitApply();
+      if (window.innerWidth >= window.innerHeight) return;
+      if (screen.orientation && screen.orientation.lock) {
+        var lp;
+        try { lp = screen.orientation.lock("landscape"); }
+        catch (e) { rotateCssOn(); return; }
+        if (lp && lp.catch) lp.catch(function () { rotateCssOn(); });
+      } else {
+        rotateCssOn();
+      }
+    }
+    if (r && r.then) r.then(afterFs).catch(function () { rotateCssOn(); });
+    else setTimeout(afterFs, 60);
+  }
+  rotateBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    rotateToggle();
+  });
+  fitBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    fitCycle();
+  });
+  /* System ke back/Esc se fullscreen band ho to Rotate bhi band */
+  function fsRestoreCheck() {
+    if (cssTurnPending) return;
+    if (rotated && !fsElement() && !player.classList.contains("rotated")) {
+      rotated = false;
+      rotateUnlock();
+      fitReset();
+    } else if (rotated) {
+      setTimeout(fitApply, 120);
+    }
+  }
+  document.addEventListener("fullscreenchange", fsRestoreCheck);
+  document.addEventListener("webkitfullscreenchange", fsRestoreCheck);
+  window.addEventListener("resize", function () {
+    if (rotated) fitApply();
+  });
+
   function openPlayer(id, title, sub) {
+    /* nayi film/episode: Rotate band, zoom wapas Best fit */
+    if (rotated) rotateExit(); else fitReset();
     playerTitle.textContent = title;
     playerSub.textContent = sub;
-    player.innerHTML = "";
+    var old = playerFrame();
+    if (old) old.remove();
     var f = document.createElement("iframe");
     f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
     f.title = title;
     f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     f.referrerPolicy = "strict-origin-when-cross-origin";
-    player.appendChild(f);
+    player.insertBefore(f, rotateBtn);
+    /* saari film/episode chaudi (16:9) hain, isliye Rotate dikhega */
+    rotateBtn.hidden = false;
+    fitBtn.hidden = true;
     playerWrap.classList.add("open");
     playerWrap.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function closePlayer() {
-    player.innerHTML = "";
+    if (rotated) rotateExit(); else fitReset();
+    var f = playerFrame();
+    if (f) f.remove();
+    rotateBtn.hidden = true;
+    fitBtn.hidden = true;
     playerWrap.classList.remove("open");
   }
   function closeEpisodes() {
