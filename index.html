@@ -208,10 +208,9 @@
   .note-box p { margin: 0; color: #cfcfcf; font-size: 14.5px; line-height: 1.6; }
   .note-box b { color: #fff; }
 
-  /* Feed page (Shiva order 2026-12-17): taza khabar wali post,
-     Muse Feed jaisi safed. "Duniya mein koi bhi chij ho rahi
-     ho to uska hamare feed mein hona chahiye." Khabar /api/news
-     se aati hai, har ghante se bhi pehle nayi jud jati hai.
+  /* Feed page (Shiva order 2026-12-17): APNI LIKHI khabar
+     wali post, Muse Feed jaisi safed. Machine taza khabar
+     padh kar apne shabdon me likhti hai, har ghante nayi post.
      Baaki K TV ka look waisa hi hai. */
   .phone { padding-bottom: 92px; }
   [hidden] { display: none !important; }
@@ -345,7 +344,7 @@
   <section id="feedSection" hidden aria-label="Feed">
     <div class="feed-head">
       <h2>Feed</h2>
-      <p id="feedSub">Duniya bhar ki taza khabar — company, launch, film, cricket, sab kuch. <b>Har ghante nayi khabar</b> aati hai.</p>
+      <p id="feedSub"><b>Apni likhi khabar.</b> Duniya me jo ho raha hai, wahi khabar — lekin heading aur poori post K TV ke apne shabdon me. <b>Har ghante nayi post</b> aati hai.</p>
     </div>
     <div class="feed-chips" id="feedChips" role="group" aria-label="Khabar chunein"></div>
     <button class="feed-newpill" id="feedPill" type="button" hidden>Nayi khabar aayi hai — upar dekho</button>
@@ -791,13 +790,13 @@
   }
 
 
-  /* ---------- Feed page: taza khabar wali post ----------
-     Shiva order 2026-12-17, uske shabd: "duniya mein koi bhi
-     chij ho rahi ho to uska hamare feed mein hona chahiye" —
-     company ki latest news, naya launch, sab kuch. Khabar
-     /api/news se aati hai (khule RSS source), nayi sabse upar,
-     page khula rahe to har 10 minute me nayi khabar jud jati
-     hai. Dikhne me Muse Feed jaisi safed. */
+  /* ---------- Feed page: APNI LIKHI khabar wali post ----------
+     Shiva order 2026-12-17, uske shabd: khabar duniya me jo
+     ho raha hai uski ho, lekin likhi hamari apni ho, dusron
+     ki copy na ho. Likhne wali machine taza khabar padh kar
+     apne shabdon me post likhti hai, har ghante nayi post,
+     nayi sabse upar. Har post par sach likha hai khabar
+     kahan se mili. Dikhne me Muse Feed jaisi safed. */
   var KH_COLORS = {
     "TAZA KHABAR": "linear-gradient(120deg,#8f000b,#e50914)",
     "BHARAT": "linear-gradient(120deg,#7a3a00,#e07b00)",
@@ -808,7 +807,9 @@
     "PAISA": "linear-gradient(120deg,#7a4700,#e08a00)",
     "MAUSAM": "linear-gradient(120deg,#00566b,#0091b3)",
     "SEHAT": "linear-gradient(120deg,#00695c,#00917c)",
-    "VIGYAAN": "linear-gradient(120deg,#1d2766,#4a5fd0)"
+    "VIGYAAN": "linear-gradient(120deg,#1d2766,#4a5fd0)",
+    "COMPANY · LAUNCH": "linear-gradient(120deg,#47157f,#8b3fe0)",
+    "CRICKET": "linear-gradient(120deg,#06402a,#12a866)"
   };
   var KH_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   var KH_DAYS = ["Ravivaar","Somvaar","Mangalvaar","Budhvaar","Guruvaar","Shukravaar","Shanivaar"];
@@ -869,14 +870,14 @@
     var bg = KH_COLORS[it.cat] || "linear-gradient(120deg,#222222,#555555)";
     return '<div class="kh-media"><div class="kh-colour" style="background:' + bg + '">' +
       '<div class="big">' + esc(it.cat.charAt(0) + it.cat.slice(1).toLowerCase()) + '</div>' +
-      '<div class="small">' + esc(it.source) + '</div></div></div>';
+      '<div class="small">K TV</div></div></div>';
   }
   function khRender() {
     var o = khIstParts(Date.now());
     var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
     feedSub.innerHTML = "<b>" + KH_DAYS[wd] + ", " + o.day + " " + KH_MONTHS[Number(o.month) - 1] +
-      " " + o.year + ".</b> Duniya bhar ki taza khabar — company, launch, film, cricket, sab kuch. " +
-      "<b>Har ghante nayi khabar</b> aati hai.";
+      " " + o.year + ".</b> <b>Apni likhi khabar.</b> Duniya me jo ho raha hai, wahi khabar — " +
+      "lekin heading aur poori post K TV ke apne shabdon me. <b>Har ghante nayi post</b> aati hai.";
     var cats = ["Sab"];
     khItems.forEach(function (it) { if (cats.indexOf(it.cat) === -1) cats.push(it.cat); });
     if (cats.indexOf(khFilter) === -1) khFilter = "Sab";
@@ -901,13 +902,13 @@
       shown++;
       var post = document.createElement("article");
       post.className = "kh-post";
-      var r = react[it.link] || "";
+      var r = react[it.slug || it.link] || "";
       post.innerHTML =
         '<span class="kh-cat">' + esc(it.cat) + '</span>' +
         '<h3>' + esc(it.title) + '</h3>' +
         (it.summary ? '<p class="kh-sum">' + esc(it.summary) + '</p>' : '') +
         khMedia(it) +
-        '<div class="kh-source"><b>' + esc(it.source) + '</b> · ' + esc(khWhen(it.time)) + '</div>' +
+        '<div class="kh-source"><b>K TV</b> · ' + esc(khWhen(it.time)) + '<br>Khabar: ' + esc(it.source) + '</div>' +
         '<div class="kh-actions">' +
         '<button type="button" class="kh-act kh-like' + (r === "like" ? " on-like" : "") + '" aria-label="Pasand">' + KH_LIKE + '</button>' +
         '<button type="button" class="kh-act kh-dislike' + (r === "dislike" ? " on-dislike" : "") + '" aria-label="Na-pasand">' + KH_DISLIKE + '</button>' +
@@ -916,13 +917,13 @@
       post.addEventListener("click", function () { khOpen(it); });
       post.querySelector(".kh-like").addEventListener("click", function (e) {
         e.stopPropagation();
-        var v = khSetReact(it.link, "like");
+        var v = khSetReact(it.slug || it.link, "like");
         this.classList.toggle("on-like", v === "like");
         post.querySelector(".kh-dislike").classList.remove("on-dislike");
       });
       post.querySelector(".kh-dislike").addEventListener("click", function (e) {
         e.stopPropagation();
-        var v = khSetReact(it.link, "dislike");
+        var v = khSetReact(it.slug || it.link, "dislike");
         this.classList.toggle("on-dislike", v === "dislike");
         post.querySelector(".kh-like").classList.remove("on-like");
       });
@@ -934,7 +935,7 @@
     });
     feedEmpty.hidden = shown > 0;
     if (shown > 0) {
-      feedEnd.innerHTML = "Bas, abhi itni hi khabar hai.<br>Nayi khabar <b>har ghante</b> aati rahegi, page khula rakho to khud jud jayegi.";
+      feedEnd.innerHTML = "Bas, abhi itni hi post hai.<br>Nayi apni likhi post <b>har ghante</b> aati rahegi, page khula rakho to khud jud jayegi.";
     } else {
       feedEnd.textContent = "";
     }
@@ -943,15 +944,19 @@
   var khSheet = document.getElementById("khSheet");
   var khContent = document.getElementById("khSheetContent");
   function khOpen(it) {
+    var paras = String(it.body || it.summary || "").split(/\n\n+/).filter(function (x) { return x.trim(); });
     khContent.innerHTML =
       '<span class="kh-cat">' + esc(it.cat) + '</span>' +
       '<h3>' + esc(it.title) + '</h3>' +
-      '<div class="kh-source"><b>' + esc(it.source) + '</b> · ' + esc(khWhen(it.time)) +
+      '<div class="kh-source"><b>K TV</b> · ' + esc(khWhen(it.time)) +
       ' · ' + esc(khAgo(it.time)) + '</div>' +
       khMedia(it) +
-      (it.summary ? '<p class="para">' + esc(it.summary) + '</p>' : '') +
-      '<p class="para">Poori khabar asal jagah par padho, wahan saari baat milegi.</p>' +
-      '<a class="kh-asal" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">Asal khabar padho</a>' +
+      paras.map(function (x) { return '<p class="para">' + esc(x) + '</p>'; }).join("") +
+      '<p class="para" style="color:#6b6b72;font-size:14.5px">Ye post K TV ne apne shabdon me likhi hai. Khabar ' +
+      esc(it.source) + ' se mili thi.</p>' +
+      (it.slug ? '<a class="kh-asal" href="/khabar/' + esc(it.slug) + '">Is post ka page kholo</a>' : '') +
+      '<a class="kh-band" style="display:block;text-align:center;text-decoration:none;line-height:52px" href="' +
+      esc(it.link) + '" target="_blank" rel="noopener noreferrer">Asal khabar padho</a>' +
       '<button class="kh-band" type="button" id="khBand">Band karo</button>';
     khWrap.classList.add("open");
     khSheet.scrollTop = 0;
@@ -972,16 +977,16 @@
     khLoading = true;
     if (!silent && !khLoaded) {
       feedEmpty.hidden = false;
-      feedEmpty.textContent = "Taza khabar aa rahi hai…";
+      feedEmpty.textContent = "Apni likhi khabar aa rahi hai…";
     }
-    fetch("/api/news", { cache: "no-store" })
+    fetch("https://fashion-website-theta-taupe.vercel.app/api/freeai?fn=ktv-feed", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("news"); return r.json(); })
       .then(function (d) {
         khLoading = false;
         var items = (d && d.items) || [];
         if (!items.length) throw new Error("news");
-        var pehli = khItems.length ? khItems[0].link : "";
-        var nayi = items[0].link !== pehli;
+        var pehli = khItems.length ? (khItems[0].slug || khItems[0].link) : "";
+        var nayi = (items[0].slug || items[0].link) !== pehli;
         khItems = items;
         khLoaded = true;
         if (silent && nayi && view === "feed" && window.scrollY > 500) {

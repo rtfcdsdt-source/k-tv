@@ -1,6 +1,6 @@
 // api/seo.js — K TV Google pages (Shiva order par).
-// Har film aur har web series ka alag server page + sitemap,
-// taaki Google par film/series ka naam likhne par page mile.
+// Har film, har web series aur Feed ki har apni likhi khabar
+// post ka alag server page + sitemap, taaki Google page padh sake.
 // Data wahi data.json hai jo site chalati hai.
 const DATA = require("../data.json");
 const BASE = "https://k-tv-phi.vercel.app";
@@ -15,7 +15,7 @@ const MOVIE_MAP = {};
 (DATA.movies || []).forEach(function (m) { if (m && m.id) MOVIE_MAP[m.id] = m; });
 const SERIES_MAP = {};
 (DATA.series || []).forEach(function (s) { if (s && s.name) SERIES_MAP[slug(s.name)] = s; });
-function page(res, status, title, desc, canonical, img, body, jsonLd) {
+function page(res, status, title, desc, canonical, img, body, jsonLd, light) {
   const html = "<!doctype html><html lang=\"hi\"><head><meta charset=\"utf-8\" />" +
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />" +
     "<title>" + esc(title) + "</title>" +
@@ -34,7 +34,14 @@ function page(res, status, title, desc, canonical, img, body, jsonLd) {
     ".btn{display:block;text-align:center;background:#e7000c;color:#fff;font-weight:800;padding:15px;border-radius:14px;text-decoration:none;margin:14px 0}" +
     ".vid{position:relative;aspect-ratio:16/9;background:#1a1a1a;border-radius:16px;overflow:hidden}" +
     ".vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}" +
-    "footer{margin-top:28px;color:#8a8a8a;font-size:14px}footer a{color:#cfcfcf}</style></head><body>" +
+    "footer{margin-top:28px;color:#8a8a8a;font-size:14px}footer a{color:#cfcfcf}" +
+    (light ? "body{background:#fff;color:#111}p,li{color:#26262c}.brand{color:#111}" +
+      ".cat{color:#e50914;font-weight:800;font-size:13px;letter-spacing:.07em;text-transform:uppercase}" +
+      ".meta{color:#6b6b72;font-size:14px}.card{border-radius:16px;overflow:hidden;aspect-ratio:16/9;" +
+      "background:linear-gradient(120deg,#47157f,#8b3fe0);display:flex;align-items:flex-end;padding:20px;" +
+      "color:#fff;font-weight:800;font-size:30px;margin:16px 0}.card img{width:100%;height:100%;object-fit:cover}" +
+      "footer a{color:#555}" : "") +
+    "</style></head><body>" +
     "<div class=\"wrap\"><a class=\"brand\" href=\"/\">K <b>TV</b></a>" + body +
     "<footer><a href=\"/\">K TV home</a> · <a href=\"/sawaal-jawab\">Sawaal-Jawab (FAQ)</a></footer></div></body></html>";
   res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
@@ -55,6 +62,17 @@ module.exports = async (req, res) => {
     (DATA.movies || []).forEach(function (m) {
       xml += "<url><loc>" + BASE + "/film/" + m.id + "</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>\n";
     });
+    try {
+      const kr = await fetch("https://fashion-website-theta-taupe.vercel.app/api/freeai?fn=ktv-feed&sitemap=1",
+        { signal: AbortSignal.timeout(6000) });
+      if (kr.ok) {
+        const kd = await kr.json();
+        (kd.posts || []).forEach(function (post) {
+          xml += "<url><loc>" + BASE + "/khabar/" + post.slug + "</loc><lastmod>" +
+            new Date(post.time).toISOString() + "</lastmod><changefreq>never</changefreq><priority>0.8</priority></url>\n";
+        });
+      }
+    } catch (e) { /* khabar list na mile to film wala sitemap phir bhi jaye */ }
     xml += "</urlset>\n";
     res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
@@ -105,6 +123,42 @@ module.exports = async (req, res) => {
       "@context": "https://schema.org", "@type": "TVSeries", "name": s.name,
       "url": BASE + "/series/" + slug(s.name), "image": img, "numberOfEpisodes": eps.length, "inLanguage": "hi"
     });
+    return;
+  }
+  if (type === "khabar") {
+    let post = null;
+    try {
+      const kr = await fetch("https://fashion-website-theta-taupe.vercel.app/api/freeai?fn=ktv-feed&slug=" +
+        encodeURIComponent(id), { signal: AbortSignal.timeout(8000) });
+      if (kr.ok) { const kd = await kr.json(); post = kd.post || null; }
+    } catch (e) { post = null; }
+    if (!post) {
+      page(res, 404, "Khabar nahi mili — K TV", "Ye khabar post K TV par nahi mili. Taza khabar ke liye Feed kholo.",
+        BASE + "/", "", "<h1>Khabar nahi mili</h1><p>Ye post yahan nahi hai.</p><a class=\"btn\" href=\"/\">K TV kholo</a>", null, true);
+      return;
+    }
+    const when = new Date(post.time).toLocaleString("en-IN", { timeZone: "Asia/Kolkata",
+      day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" });
+    const paras = String(post.body || post.summary || "").split(/\n\n+/).filter(function (x) { return x.trim(); });
+    const media = post.image
+      ? "<div class=\"card\" style=\"padding:0\"><img src=\"" + esc(post.image) + "\" alt=\"" + esc(post.title) + "\" /></div>"
+      : "<div class=\"card\">" + esc(post.cat || "Khabar") + "</div>";
+    const body = "<span class=\"cat\">" + esc(post.cat || "Khabar") + "</span>" +
+      "<h1>" + esc(post.title) + "</h1>" +
+      "<p class=\"meta\"><b>K TV</b> · " + esc(when) + "</p>" + media +
+      paras.map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") +
+      "<p class=\"meta\">Ye post K TV ne apne shabdon me likhi hai. Khabar " + esc(post.source) + " se mili thi. " +
+      "<a href=\"" + esc(post.link) + "\" rel=\"noopener noreferrer\">Asal khabar padho</a></p>" +
+      "<a class=\"btn\" href=\"/\">K TV par aur khabar, film aur series dekho</a>";
+    page(res, 200, post.title + " | K TV", post.summary, BASE + "/khabar/" + post.slug,
+      post.image || "", body, {
+        "@context": "https://schema.org", "@type": "NewsArticle", "headline": post.title,
+        "description": post.summary, "datePublished": new Date(post.time).toISOString(),
+        "author": { "@type": "Organization", "name": "K TV" },
+        "publisher": { "@type": "Organization", "name": "K TV" },
+        "mainEntityOfPage": BASE + "/khabar/" + post.slug, "inLanguage": "hi",
+        "image": post.image ? [post.image] : undefined
+      }, true);
     return;
   }
   page(res, 404, "Page nahi mila — K TV", "Ye page K TV par nahi mila.", BASE + "/", "",

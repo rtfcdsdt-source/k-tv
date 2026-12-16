@@ -10,6 +10,10 @@
       "destination": "/api/seo?type=series&id=:id"
     },
     {
+      "source": "/khabar/:id",
+      "destination": "/api/seo?type=khabar&id=:id"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/seo?type=sitemap"
     },
