@@ -1,9 +1,32 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/film/:id",
+      "destination": "/api/seo?type=film&id=:id"
+    },
+    {
+      "source": "/series/:id",
+      "destination": "/api/seo?type=series&id=:id"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/seo?type=sitemap"
+    },
+    {
+      "source": "/sawaal-jawab",
+      "destination": "/faq.html"
+    }
+  ],
   "headers": [
     {
       "source": "/data.json",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=3600"
+        }
+      ]
     }
   ]
 }

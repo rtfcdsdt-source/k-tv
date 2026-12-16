@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://k-tv-phi.vercel.app/sitemap.xml
