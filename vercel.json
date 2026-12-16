@@ -15,7 +15,7 @@
     },
     {
       "source": "/sawaal-jawab",
-      "destination": "/faq.html"
+      "destination": "/faq"
     }
   ],
   "headers": [
