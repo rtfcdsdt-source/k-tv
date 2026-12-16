@@ -207,6 +207,34 @@
   .note-box { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 16px; }
   .note-box p { margin: 0; color: #cfcfcf; font-size: 14.5px; line-height: 1.6; }
   .note-box b { color: #fff; }
+
+  /* Feed page (Shiva order 2026-12-16, demo pasand karke live):
+     Muse Feed jaisi badi post, neeche Home/Feed/Movies/Series bar.
+     Baaki K TV ka look bilkul waisa hi hai. */
+  .phone { padding-bottom: 92px; }
+  [hidden] { display: none !important; }
+  .feed-head { padding: 16px 16px 4px; }
+  .feed-head h2 { margin: 0; font-size: 24px; font-weight: 900; }
+  .feed-head p { margin: 6px 0 0; color: #bdbdbd; font-size: 15px; line-height: 1.45; }
+  .feed-list { display: flex; flex-direction: column; gap: 18px; padding: 14px 16px 6px; }
+  .feed-post { background: #121212; border: 1px solid #262626; border-radius: 18px; overflow: hidden; }
+  .feed-poster { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #1a1a1a; cursor: pointer; font-family: inherit; }
+  .feed-poster img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .feed-badge { position: absolute; top: 12px; left: 12px; background: #e7000c; color: #fff; border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 900; letter-spacing: .4px; }
+  .feed-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,.62); border: 1px solid rgba(255,255,255,.4); display: grid; place-items: center; }
+  .feed-play svg { width: 30px; height: 30px; fill: #fff; margin-left: 4px; }
+  .feed-body { padding: 14px 16px 16px; }
+  .feed-body h3 { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+  .feed-body p { margin: 6px 0 0; color: #a8a8a8; font-size: 14.5px; line-height: 1.45; }
+  .feed-watch { margin-top: 13px; width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: #e7000c; color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; font-family: inherit; }
+  .feed-watch:active, .feed-poster:active { transform: scale(.99); }
+  .feed-end { text-align: center; color: #8a8a8a; font-size: 14px; padding: 8px 20px 4px; line-height: 1.5; }
+  .bottom-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 30; width: 100%; max-width: 560px; background: rgba(10,10,10,.97); border-top: 1px solid #242424; display: grid; grid-template-columns: repeat(4,1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
+  .nav-btn { background: none; border: 0; color: #9a9a9a; font-family: inherit; font-size: 13px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 2px; cursor: pointer; border-radius: 12px; }
+  .nav-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-btn.active { color: #fff; }
+  .nav-btn.active svg { stroke: #ff2b2b; }
+  .nav-btn.active span { color: #ff2b2b; }
 </style>
 </head>
 <body>
@@ -220,14 +248,14 @@
     <p class="tagline">Sirf <b>HD Movie</b> aur <b>Web Series</b> — aur kuch nahi.</p>
   </header>
 
-  <div class="search-row">
+  <div class="search-row" id="searchRow">
     <label class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
       <input id="searchInput" type="search" placeholder="Film ya series ka naam likho…" autocomplete="off" />
     </label>
   </div>
 
-  <nav class="tabs" aria-label="K TV ke hisse">
+  <nav class="tabs" id="topTabs" aria-label="K TV ke hisse">
     <button class="tab active" id="tabMovies" type="button" aria-pressed="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
       Movies
@@ -272,7 +300,16 @@
     </div>
   </section>
 
-  <main>
+  <section id="feedSection" hidden aria-label="Feed">
+    <div class="feed-head">
+      <h2>Feed</h2>
+      <p>Roz ki nayi film aur naye episode, ek ke neeche ek. Poster dabao, film khul jayegi.</p>
+    </div>
+    <div class="feed-list" id="feedList"></div>
+    <p class="feed-end">Bas, abhi itni hi post hain.<br />Nayi film ya naya episode aate hi yahan nayi post ban jayegi.</p>
+  </section>
+
+  <main id="mainSection">
     <div class="section-head">
       <h2 id="sectionTitle">HD Movies</h2>
       <span class="count" id="sectionCount">load ho raha hai…</span>
@@ -282,13 +319,28 @@
     <div class="more-row"><button class="more-btn" id="moreBtn" type="button" hidden>Aur dikhao</button></div>
   </main>
 
-  <footer>
+  <footer id="siteFooter">
     <div class="note-box">
       <p><b>K TV</b> par sirf HD movie aur web series hain. Kisi card ko dabao, film upar bade frame me chalegi. Series dabane par episode ki list khulegi.</p>
     </div>
   </footer>
 
 </div>
+
+<nav class="bottom-bar" aria-label="K TV">
+  <button class="nav-btn active" type="button" data-nav="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="feed">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Feed</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="movies">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Movies</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="series">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 3 4 3 4-3"/></svg><span>Series</span>
+  </button>
+</nav>
 
 <script>
 (function () {
@@ -320,6 +372,15 @@
   var epSeriesName = document.getElementById("epSeriesName");
   var epSeriesSub = document.getElementById("epSeriesSub");
   var epList = document.getElementById("epList");
+  var searchRow = document.getElementById("searchRow");
+  var topTabs = document.getElementById("topTabs");
+  var mainSection = document.getElementById("mainSection");
+  var siteFooter = document.getElementById("siteFooter");
+  var feedSection = document.getElementById("feedSection");
+  var feedList = document.getElementById("feedList");
+  var navBtns = document.querySelectorAll(".nav-btn");
+  var view = "home";
+  var feedBuilt = false;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -669,7 +730,184 @@
     tabSeries.setAttribute("aria-pressed", mode === "series" ? "true" : "false");
     closePlayer();
     closeEpisodes();
+    showMain(mode);
     render();
+  }
+
+
+  /* ---------- Feed page ----------
+     Post data.json se apne aap banti hain: NAYI filmein, chalti
+     series ka sabse naya episode, aur nayi web series. Naya
+     episode data me jude to Feed ki post khud badal jayegi,
+     haath se list nahi likhni padti. */
+  var RUNNING_SERIES = ["Golden Boy", "Hamari Family", "Red Roses", "Saltanat-e-Ishq"];
+
+  function syncBottom(name) {
+    view = name;
+    for (var i = 0; i < navBtns.length; i++) {
+      navBtns[i].classList.toggle("active", navBtns[i].getAttribute("data-nav") === name);
+    }
+  }
+  function showMain(name) {
+    feedSection.hidden = true;
+    searchRow.hidden = false;
+    topTabs.hidden = false;
+    mainSection.hidden = false;
+    siteFooter.hidden = false;
+    syncBottom(name);
+  }
+  function showFeed() {
+    closePlayer();
+    closeEpisodes();
+    searchRow.hidden = true;
+    topTabs.hidden = true;
+    genreChips.style.display = "none";
+    mainSection.hidden = true;
+    siteFooter.hidden = true;
+    feedSection.hidden = false;
+    syncBottom("feed");
+    if (!feedBuilt && (DATA.movies.length || DATA.series.length)) buildFeed();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function feedPost(badge, title, line, posterId, onPlay) {
+    var post = document.createElement("article");
+    post.className = "feed-post";
+    var posterBtn = document.createElement("button");
+    posterBtn.type = "button";
+    posterBtn.className = "feed-poster";
+    posterBtn.setAttribute("aria-label", title + " dekho");
+    var img = document.createElement("img");
+    img.loading = "lazy";
+    img.alt = title + " poster";
+    img.src = thumb(posterId);
+    img.onerror = function () {
+      img.onerror = null;
+      img.src = "https://i.ytimg.com/vi/" + posterId + "/hqdefault.jpg";
+    };
+    var badgeEl = document.createElement("span");
+    badgeEl.className = "feed-badge";
+    badgeEl.textContent = badge;
+    var play = document.createElement("span");
+    play.className = "feed-play";
+    play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    posterBtn.appendChild(img);
+    posterBtn.appendChild(badgeEl);
+    posterBtn.appendChild(play);
+    var body = document.createElement("div");
+    body.className = "feed-body";
+    var h = document.createElement("h3");
+    h.textContent = title;
+    var p = document.createElement("p");
+    p.textContent = line;
+    var watch = document.createElement("button");
+    watch.type = "button";
+    watch.className = "feed-watch";
+    watch.textContent = "\u25B6 Dekho";
+    body.appendChild(h);
+    body.appendChild(p);
+    body.appendChild(watch);
+    posterBtn.addEventListener("click", onPlay);
+    watch.addEventListener("click", onPlay);
+    post.appendChild(posterBtn);
+    post.appendChild(body);
+    return post;
+  }
+
+  function buildFeed() {
+    var movies = DATA.movies.filter(function (m) { return m.isNew; });
+    var epPosts = [];
+    var webPosts = [];
+    RUNNING_SERIES.forEach(function (name) {
+      DATA.series.forEach(function (s) {
+        if (s.name === name && s.episodes.length) epPosts.push(s);
+      });
+    });
+    DATA.series.forEach(function (s) {
+      if (s.episodes.length && s.isNew && RUNNING_SERIES.indexOf(s.name) === -1) webPosts.push(s);
+    });
+    var posts = [];
+    var mi = 0, ei = 0, wi = 0;
+    while (mi < movies.length) {
+      (function (m, first) {
+        posts.push(feedPost("NAYI FILM", m.title,
+          (first ? "Aaj ki nayi film" : "Nayi film aayi hai") + (m.year ? " \u00B7 " + m.year : "") + " \u00B7 HD",
+          m.id, function () {
+            closeEpisodes();
+            openPlayer(m.id, m.title, (m.year ? m.year + " \u00B7 " : "") + "HD Movie" + (m.genre ? " \u00B7 " + m.genre : ""));
+          }));
+      })(movies[mi], mi === 0);
+      mi++;
+      if (ei < epPosts.length) {
+        (function (s) {
+          var last = s.episodes[s.episodes.length - 1];
+          posts.push(feedPost("NAYA EPISODE", s.name,
+            "Episode " + (last.ep != null ? last.ep : s.episodes.length) + " aaya hai \u00B7 kul " + s.episodes.length + " episode",
+            last.id, function () {
+              openEpisodes(s);
+              var rows = epList.querySelectorAll(".ep-row");
+              if (rows.length) {
+                rows[rows.length - 1].classList.add("selected");
+                epList.scrollTop = epList.scrollHeight;
+              }
+              openPlayer(last.id, s.name + (last.ep != null ? " \u2014 Episode " + last.ep : ""), "HD \u00B7 Web Series");
+            }));
+        })(epPosts[ei]);
+        ei++;
+      }
+      if (wi < webPosts.length && posts.length % 8 === 0) {
+        (function (s) {
+          var first = s.episodes[0];
+          posts.push(feedPost("WEB SERIES", s.name,
+            "Poori series \u00B7 " + s.episodes.length + " episode, episode 1 se",
+            s.poster || first.id, function () {
+              openEpisodes(s);
+              var rows = epList.querySelectorAll(".ep-row");
+              if (rows.length) rows[0].classList.add("selected");
+              openPlayer(first.id, s.name + (first.ep != null ? " \u2014 Episode " + first.ep : ""), "HD \u00B7 Web Series");
+            }));
+        })(webPosts[wi]);
+        wi++;
+      }
+    }
+    while (wi < webPosts.length) {
+      (function (s) {
+        var first = s.episodes[0];
+        posts.push(feedPost("WEB SERIES", s.name,
+          "Poori series \u00B7 " + s.episodes.length + " episode, episode 1 se",
+          s.poster || first.id, function () {
+            openEpisodes(s);
+            var rows = epList.querySelectorAll(".ep-row");
+            if (rows.length) rows[0].classList.add("selected");
+            openPlayer(first.id, s.name + (first.ep != null ? " \u2014 Episode " + first.ep : ""), "HD \u00B7 Web Series");
+          }));
+      })(webPosts[wi]);
+      wi++;
+    }
+    feedList.innerHTML = "";
+    posts.forEach(function (post) { feedList.appendChild(post); });
+    feedBuilt = true;
+  }
+
+  for (var nb = 0; nb < navBtns.length; nb++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var name = btn.getAttribute("data-nav");
+        if (name === "feed") { showFeed(); return; }
+        if (name === "home") {
+          query = "";
+          searchInput.value = "";
+          genre = "All";
+          buildChips();
+          setMode("movies");
+          syncBottom("home");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        setMode(name);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })(navBtns[nb]);
   }
 
   tabMovies.addEventListener("click", function () { setMode("movies"); });
@@ -693,6 +931,7 @@
       DATA = d;
       buildChips();
       render();
+      buildFeed();
     })
     .catch(function () {
       sectionCount.textContent = "";
