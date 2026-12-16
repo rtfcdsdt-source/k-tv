@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="K TV — sirf HD movie aur web series. 2,766 Hindi filmein aur 24 web series ke 1,783 episode, muft dekho." />
+<link rel="canonical" href="https://k-tv-phi.vercel.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="K TV" />
+<meta property="og:title" content="K TV — HD Movie aur Web Series" />
+<meta property="og:description" content="Sirf HD movie aur web series. 2,766 filmein, 24 web series, saare episode episode 1 se." />
+<meta property="og:url" content="https://k-tv-phi.vercel.app/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://i.ytimg.com" />
+<link rel="preconnect" href="https://www.youtube.com" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"K TV","url":"https://k-tv-phi.vercel.app/","inLanguage":"hi","description":"Sirf HD movie aur web series."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e7000c'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='900' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+<title>K TV — HD Movie aur Web Series</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; overflow-x: clip; }
+  body {
+    background: #050505; color: #fff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .phone { max-width: 560px; margin: 0 auto; min-height: 100dvh; background: #000; position: relative; }
+  @media (min-width: 640px) {
+    body { background: #111; }
+    .phone { border-left: 1px solid #222; border-right: 1px solid #222; box-shadow: 0 0 60px rgba(0,0,0,.8); }
+  }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(0,0,0,.94); backdrop-filter: blur(8px);
+    padding: 16px 16px 12px; border-bottom: 1px solid #1c1c1c;
+  }
+  .logo-row { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 52px; height: 52px; flex: 0 0 52px; border-radius: 14px;
+    background: linear-gradient(145deg, #ff2b2b, #b3000f);
+    display: grid; place-items: center;
+    font-size: 32px; font-weight: 900; line-height: 1; color: #fff;
+    box-shadow: 0 6px 18px rgba(231,0,12,.35);
+  }
+  h1 { margin: 0; font-size: 40px; font-weight: 900; letter-spacing: .5px; line-height: 1; }
+  h1 .tv { color: #ff2b2b; }
+  .tagline { margin: 10px 2px 0; color: #bdbdbd; font-size: 15px; }
+  .tagline b { color: #fff; }
+  .search-row { padding: 12px 16px 0; }
+  .search-box {
+    display: flex; align-items: center; gap: 10px;
+    background: #161616; border: 1px solid #2b2b2b; border-radius: 14px; padding: 0 14px;
+  }
+  .search-box svg { width: 20px; height: 20px; flex: 0 0 20px; color: #9a9a9a; }
+  .search-box input {
+    flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff;
+    font-size: 16px; padding: 14px 0; font-family: inherit;
+  }
+  .search-box input::placeholder { color: #8a8a8a; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 16px 4px; }
+  .tab {
+    min-height: 54px; border-radius: 14px; border: 1px solid #2b2b2b;
+    background: #161616; color: #d8d8d8; font-size: 18px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: inherit;
+  }
+  .tab svg { width: 20px; height: 20px; flex: 0 0 20px; }
+  .tab.active { background: #e7000c; border-color: #e7000c; color: #fff; }
+  .tab:active { transform: scale(.98); }
+  .chips { display: flex; gap: 8px; padding: 12px 16px 0; overflow-x: auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; border-radius: 999px; border: 1px solid #2b2b2b; background: #161616;
+    color: #d8d8d8; font-size: 14px; font-weight: 700; padding: 8px 14px; cursor: pointer; font-family: inherit;
+  }
+  .chip.active { background: #fff; color: #000; border-color: #fff; }
+
+  .player-wrap { padding: 14px 16px 0; display: none; scroll-margin-top: 132px; }
+  .player-wrap.open { display: block; }
+  .player {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px;
+    overflow: hidden; background: #1a1a1a; border: 1px solid #2a2a2a;
+  }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* Rotate chip (Fashion Goals jaisa): chaudi film par upar-left,
+     kaala button, laal bilkul nahi. Zoom wala gola button sirf
+     Rotate ke baad aata hai, uspar sirf nishan hai, shabd nahi. */
+  .rotate-btn {
+    position: absolute; top: 8px; left: 8px; z-index: 4;
+    display: flex; align-items: center; gap: 6px; height: 40px;
+    padding: 0 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(0,0,0,.62); color: #fff;
+    font-size: 13px; font-weight: 700; font-family: inherit;
+  }
+  .rotate-btn svg { width: 18px; height: 18px; display: block; flex: none; }
+  .rotate-btn:active { background: rgba(0,0,0,.88); }
+  .rotate-btn[hidden] { display: none; }
+  .fit-btn {
+    position: absolute; top: 8px; left: 128px; z-index: 4;
+    display: flex; align-items: center; justify-content: center;
+    height: 40px; width: 40px; padding: 0; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(0,0,0,.62); color: #fff; font-family: inherit;
+  }
+  .fit-btn svg { width: 18px; height: 18px; display: block; flex: none; }
+  .fit-btn:active { background: rgba(0,0,0,.88); }
+  .fit-btn[hidden] { display: none; }
+  .fit-toast {
+    position: absolute; left: 50%; top: 50%; z-index: 5; pointer-events: none;
+    transform: translate(-50%,-50%);
+    background: rgba(18,18,18,.85); color: #fff; border-radius: 12px;
+    padding: 13px 26px; font-size: 25px; font-weight: 700; letter-spacing: .3px;
+    opacity: 0; transition: opacity .18s ease; white-space: nowrap;
+  }
+  .fit-toast.on { opacity: 1; }
+  /* CSS wala ghumav: jab asli fullscreen / landscape lock na mile,
+     frame khud 90 degree ghum kar poori screen jaisa ho jata hai.
+     Button frame ke andar hain, isliye saath ghumte hain. */
+  .player.rotated {
+    position: fixed; top: 50%; left: 50%; z-index: 80;
+    width: 100vh; width: 100dvh; height: 100vw; height: 100dvw;
+    transform: translate(-50%,-50%) rotate(90deg);
+    background: #000; border: 0; border-radius: 0; margin: 0; aspect-ratio: auto;
+  }
+  .player:fullscreen, .player:-webkit-full-screen {
+    background: #000; border: 0; border-radius: 0; aspect-ratio: auto;
+  }
+  .player-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .player-title { font-size: 19px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+  .player-sub { font-size: 13.5px; color: #a8a8a8; margin-top: 3px; }
+  .close-btn {
+    margin-left: auto; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid #2b2b2b; background: #161616; color: #fff; font-size: 18px; cursor: pointer;
+    display: grid; place-items: center; font-family: inherit;
+  }
+
+  .episodes-wrap { padding: 14px 16px 0; display: none; scroll-margin-top: 132px; }
+  .episodes-wrap.open { display: block; }
+  .episodes { background: #121212; border: 1px solid #262626; border-radius: 16px; padding: 14px; }
+  .ep-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .ep-series-name { font-size: 20px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+  .ep-series-sub { color: #a8a8a8; font-size: 13.5px; margin-top: 3px; }
+  .ep-list { display: flex; flex-direction: column; max-height: 55dvh; overflow-y: auto; }
+  .ep-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    background: none; border: 0; border-top: 1px solid #232323; color: #fff;
+    padding: 12px 2px; min-height: 56px; cursor: pointer; font-family: inherit;
+  }
+  .ep-row:first-child { border-top: 0; }
+  .ep-num {
+    flex: 0 0 42px; min-width: 42px; height: 38px; padding: 0 6px; border-radius: 999px;
+    background: #232323; display: grid; place-items: center; font-weight: 800; font-size: 14px;
+  }
+  .ep-row.selected .ep-num { background: #e7000c; }
+  .ep-name { font-size: 15.5px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+  .ep-play { margin-left: auto; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid #3a3a3a; display: grid; place-items: center; }
+  .ep-play svg { width: 15px; height: 15px; }
+
+  main { padding: 16px 16px 8px; }
+  .section-head { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 14px; }
+  h2 { margin: 0; font-size: 22px; font-weight: 850; }
+  .count { color: #9a9a9a; font-size: 13.5px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .card {
+    background: none; border: 0; padding: 0; text-align: left; color: #fff;
+    cursor: pointer; font-family: inherit; min-width: 0;
+  }
+  .poster {
+    position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+    border: 1px solid #262626; background: #1a1a1a;
+  }
+  .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,0) 45%, rgba(0,0,0,.45)); }
+  .hd-chip {
+    position: absolute; top: 8px; right: 8px; z-index: 2;
+    background: rgba(0,0,0,.72); border: 1px solid rgba(255,255,255,.65); color: #fff;
+    font-size: 11px; font-weight: 900; letter-spacing: 1px; padding: 3px 7px; border-radius: 6px;
+  }
+  .new-chip {
+    position: absolute; top: 8px; left: 8px; z-index: 2;
+    background: #ffd60a; color: #000; font-size: 10.5px; font-weight: 900;
+    letter-spacing: .6px; padding: 3px 7px; border-radius: 6px;
+  }
+  .poster-play {
+    position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,.55);
+    border: 1.5px solid rgba(255,255,255,.85); display: grid; place-items: center;
+  }
+  .poster-play svg { width: 17px; height: 17px; margin-left: 2px; }
+  .card:active .poster { transform: scale(.98); }
+  .card-name {
+    font-size: 15px; font-weight: 750; line-height: 1.32; margin-top: 9px; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-meta { color: #a8a8a8; font-size: 13px; margin-top: 3px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .card-meta .dot { color: #555; }
+  .card-meta .hd-text { color: #fff; font-weight: 800; font-size: 11.5px; letter-spacing: .8px; }
+  .more-row { padding: 20px 16px 6px; text-align: center; }
+  .more-btn {
+    border-radius: 14px; border: 1px solid #2b2b2b; background: #161616; color: #fff;
+    font-size: 16px; font-weight: 800; padding: 14px 28px; cursor: pointer; font-family: inherit;
+  }
+  .empty { color: #a8a8a8; font-size: 15px; line-height: 1.6; padding: 18px 2px; }
+  footer { padding: 22px 16px 34px; }
+  .note-box { background: #141414; border: 1px solid #2a2a2a; border-radius: 16px; padding: 16px; }
+  .note-box p { margin: 0; color: #cfcfcf; font-size: 14.5px; line-height: 1.6; }
+  .note-box b { color: #fff; }
+
+  /* Feed page (Shiva order 2026-12-16): sirf jankari wali post,
+     Muse Feed jaisi. Roz subah 6 se raat 11 tak har ghante nayi
+     post, India ke samay se. Baaki K TV ka look waisa hi hai. */
+  .phone { padding-bottom: 92px; }
+  [hidden] { display: none !important; }
+  .feed-head { padding: 16px 16px 4px; }
+  .feed-head h2 { margin: 0; font-size: 27px; font-weight: 900; }
+  .feed-head p { margin: 6px 0 0; color: #bdbdbd; font-size: 15.5px; line-height: 1.5; }
+  .feed-head p b { color: #fff; }
+  .feed-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px 2px; }
+  .feed-chip { min-height: 40px; padding: 8px 16px 6px; border-radius: 999px; background: #1c1c1c; color: #f5f5f2; border: 1px solid #282828; font-size: 15px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .feed-chip.on { background: #e50914; border-color: #e50914; color: #fff; }
+  .feed-list { display: flex; flex-direction: column; gap: 16px; padding: 14px 16px 6px; }
+  .jk-post { background: #151515; border: 1px solid #282828; border-radius: 18px; overflow: hidden; text-align: left; width: 100%; padding: 0; color: #f5f5f2; display: block; cursor: pointer; font-family: inherit; }
+  .jk-post:active { transform: scale(.992); }
+  .jk-banner { height: 128px; position: relative; overflow: hidden; display: flex; align-items: center; padding: 0 20px; gap: 16px; }
+  .jk-banner::after { content: ""; position: absolute; right: -46px; top: -46px; width: 170px; height: 170px; border-radius: 50%; background: rgba(255,255,255,.14); }
+  .jk-banner::before { content: ""; position: absolute; right: 52px; bottom: -74px; width: 130px; height: 130px; border-radius: 50%; background: rgba(0,0,0,.18); }
+  .jk-big { font-weight: 900; font-size: 56px; line-height: 1; color: rgba(255,255,255,.96); position: relative; z-index: 1; text-shadow: 0 3px 14px rgba(0,0,0,.35); overflow-wrap: anywhere; }
+  .jk-word { position: relative; z-index: 1; font-weight: 700; font-size: 19px; line-height: 1.25; color: #fff; max-width: 62%; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+  .jk-body { padding: 15px 17px 16px; }
+  .jk-meta { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; flex-wrap: wrap; }
+  .jk-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 1.4px; padding: 4px 9px 2px; border-radius: 6px; color: #fff; }
+  .jk-date { color: #a8a8a2; font-size: 13.5px; }
+  .jk-body h3 { font-size: 21px; line-height: 1.3; margin: 0 0 6px; font-weight: 700; }
+  .jk-body p { margin: 0; color: #d8d8d2; font-size: 16px; line-height: 1.55; }
+  .jk-more { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; color: #ff2a33; font-weight: 700; font-size: 15.5px; }
+  .jk-more svg { width: 16px; height: 16px; }
+  .feed-empty { text-align: center; color: #a8a8a2; padding: 36px 16px; font-size: 16px; }
+  .feed-end { text-align: center; color: #8a8a8a; font-size: 14.5px; padding: 24px 20px 6px; line-height: 1.5; }
+  .jk-sheet-wrap { position: fixed; inset: 0; z-index: 50; display: none; }
+  .jk-sheet-wrap.open { display: block; }
+  .jk-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.72); }
+  .jk-sheet { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 560px; max-height: 92dvh; overflow-y: auto; background: #141414; border: 1px solid #282828; border-bottom: none; border-radius: 22px 22px 0 0; padding-bottom: env(safe-area-inset-bottom); animation: jkUp .24s ease-out; }
+  @keyframes jkUp { from { transform: translateY(46px); opacity: .4; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .jk-sheet { animation: none; } }
+  .jk-sheet .jk-banner { height: 150px; }
+  .jk-sheet-body { padding: 18px 20px 30px; }
+  .jk-sheet-body h3 { font-size: 25px; line-height: 1.28; margin: 0 0 10px; }
+  .jk-lead { font-size: 17px; line-height: 1.6; color: #e4e4de; margin: 0 0 18px; }
+  .jk-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .jk-steps li { display: flex; gap: 13px; background: #1c1c1c; border: 1px solid #282828; border-radius: 14px; padding: 13px 15px; font-size: 16px; line-height: 1.55; color: #e8e8e2; }
+  .jk-steps .n { flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: #e50914; color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; margin-top: 1px; }
+  .jk-steps b { color: #fff; }
+  .jk-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: none; background: rgba(0,0,0,.55); color: #fff; font-size: 20px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+  .jk-band { margin-top: 22px; width: 100%; min-height: 52px; border: none; border-radius: 14px; background: #e50914; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .bottom-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 30; width: 100%; max-width: 560px; background: rgba(10,10,10,.97); border-top: 1px solid #242424; display: grid; grid-template-columns: repeat(4,1fr); padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
+  .nav-btn { background: none; border: 0; color: #9a9a9a; font-family: inherit; font-size: 13px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 2px; cursor: pointer; border-radius: 12px; }
+  .nav-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-btn.active { color: #fff; }
+  .nav-btn.active svg { stroke: #ff2b2b; }
+  .nav-btn.active span { color: #ff2b2b; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <header>
+    <div class="logo-row">
+      <div class="logo-mark" aria-hidden="true">K</div>
+      <h1>K <span class="tv">TV</span></h1>
+    </div>
+    <p class="tagline">Sirf <b>HD Movie</b> aur <b>Web Series</b> — aur kuch nahi.</p>
+  </header>
+
+  <div class="search-row" id="searchRow">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="searchInput" type="search" placeholder="Film ya series ka naam likho…" autocomplete="off" />
+    </label>
+  </div>
+
+  <nav class="tabs" id="topTabs" aria-label="K TV ke hisse">
+    <button class="tab active" id="tabMovies" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+      Movies
+    </button>
+    <button class="tab" id="tabSeries" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 3l4 3 4-3"/></svg>
+      Web Series
+    </button>
+  </nav>
+
+  <div class="chips" id="genreChips" aria-label="Film ki kism"></div>
+
+  <section class="player-wrap" id="playerWrap" aria-live="polite">
+    <div class="player-head">
+      <div>
+        <div class="player-title" id="playerTitle"></div>
+        <div class="player-sub" id="playerSub"></div>
+      </div>
+      <button class="close-btn" id="playerClose" type="button" aria-label="Frame band karo">&#10005;</button>
+    </div>
+    <div class="player" id="player">
+      <button class="rotate-btn" id="rotateBtn" type="button" hidden aria-label="Rotate video — watch in landscape">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Rotate</span>
+      </button>
+      <button class="fit-btn" id="fitBtn" type="button" hidden aria-label="Video size — Best fit, Fit screen, 16:9, 4:3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
+      <div class="fit-toast" id="fitToast" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="episodes-wrap" id="episodesWrap" aria-live="polite">
+    <div class="episodes">
+      <div class="ep-head">
+        <div>
+          <div class="ep-series-name" id="epSeriesName"></div>
+          <div class="ep-series-sub" id="epSeriesSub"></div>
+        </div>
+        <button class="close-btn" id="epClose" type="button" aria-label="Episode list band karo">&#10005;</button>
+      </div>
+      <div class="ep-list" id="epList"></div>
+    </div>
+  </section>
+
+  <section id="feedSection" hidden aria-label="Feed">
+    <div class="feed-head">
+      <h2>Aaj ki jankari</h2>
+      <p id="feedSub">Mobile, paisa, sehat aur savdhani ki kaam ki baatein — asaan bhasha me. <b>Har ghante nayi post</b> aati hai. Koi post dabao, poori jankari khul jayegi.</p>
+    </div>
+    <div class="feed-chips" id="feedChips" role="group" aria-label="Post chunein"></div>
+    <div class="feed-list" id="feedList"></div>
+    <p class="feed-empty" id="feedEmpty" hidden>Is hisse me abhi koi post nahi hai.</p>
+    <p class="feed-end" id="feedEnd"></p>
+  </section>
+
+  <div class="jk-sheet-wrap" id="jkSheetWrap" role="dialog" aria-modal="true" aria-label="Poori jankari">
+    <div class="jk-backdrop" id="jkBackdrop"></div>
+    <div class="jk-sheet" id="jkSheet">
+      <button class="jk-close" id="jkClose" type="button" aria-label="Band karo">&#10005;</button>
+      <div id="jkSheetContent"></div>
+    </div>
+  </div>
+
+  <main id="mainSection">
+    <div class="section-head">
+      <h2 id="sectionTitle">HD Movies</h2>
+      <span class="count" id="sectionCount">load ho raha hai…</span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="emptyNote" hidden></p>
+    <div class="more-row"><button class="more-btn" id="moreBtn" type="button" hidden>Aur dikhao</button></div>
+  </main>
+
+  <footer id="siteFooter">
+    <div class="note-box">
+      <p><b>K TV</b> par sirf HD movie aur web series hain. Kisi card ko dabao, film upar bade frame me chalegi. Series dabane par episode ki list khulegi.</p>
+    </div>
+  </footer>
+
+</div>
+
+<nav class="bottom-bar" aria-label="K TV">
+  <button class="nav-btn active" type="button" data-nav="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="feed">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Feed</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="movies">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Movies</span>
+  </button>
+  <button class="nav-btn" type="button" data-nav="series">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 3 4 3 4-3"/></svg><span>Series</span>
+  </button>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+  var PAGE = 60;
+  var DATA = { movies: [], series: [] };
+  var mode = "movies";
+  var genre = "All";
+  var query = "";
+  var shown = PAGE;
+
+  var grid = document.getElementById("grid");
+  var sectionTitle = document.getElementById("sectionTitle");
+  var sectionCount = document.getElementById("sectionCount");
+  var emptyNote = document.getElementById("emptyNote");
+  var moreBtn = document.getElementById("moreBtn");
+  var tabMovies = document.getElementById("tabMovies");
+  var tabSeries = document.getElementById("tabSeries");
+  var genreChips = document.getElementById("genreChips");
+  var searchInput = document.getElementById("searchInput");
+  var playerWrap = document.getElementById("playerWrap");
+  var player = document.getElementById("player");
+  var playerTitle = document.getElementById("playerTitle");
+  var playerSub = document.getElementById("playerSub");
+  var rotateBtn = document.getElementById("rotateBtn");
+  var fitBtn = document.getElementById("fitBtn");
+  var fitToast = document.getElementById("fitToast");
+  var episodesWrap = document.getElementById("episodesWrap");
+  var epSeriesName = document.getElementById("epSeriesName");
+  var epSeriesSub = document.getElementById("epSeriesSub");
+  var epList = document.getElementById("epList");
+  var searchRow = document.getElementById("searchRow");
+  var topTabs = document.getElementById("topTabs");
+  var mainSection = document.getElementById("mainSection");
+  var siteFooter = document.getElementById("siteFooter");
+  var feedSection = document.getElementById("feedSection");
+  var feedList = document.getElementById("feedList");
+  var navBtns = document.querySelectorAll(".nav-btn");
+  var view = "home";
+  var feedBuilt = false;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function thumb(id) { return "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg"; }
+  function playIcon() {
+    return '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  }
+
+  /* ---------- Rotate + zoom (Fashion Goals jaisa) ----------
+     Rotate sirf chaudi (16:9) film/episode par. Dabane par frame
+     landscape fullscreen hota hai; fullscreen ya landscape lock
+     na mile to frame khud CSS se 90 degree ghum jata hai.
+     Zoom wala gola button sirf Rotate ke baad dikhta hai; dabane
+     par Best fit -> Fit screen -> 16:9 -> 4:3 hota hai aur beech
+     me bade aksharon me naam dikhta hai. Video badle ya Rotate
+     band ho to wapas Best fit. */
+  var FIT_MODES = [
+    { id: "best", label: "Best fit" },
+    { id: "cover", label: "Fit screen" },
+    { id: "169", label: "16:9" },
+    { id: "43", label: "4:3" }
+  ];
+  var fitIdx = 0;
+  var fitToastTimer = 0;
+  var rotated = false;
+  var cssTurnPending = false;
+
+  function playerFrame() { return player.querySelector("iframe"); }
+  function fsElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+  function fitClear() {
+    player.style.height = "";
+    var f = playerFrame();
+    if (f) {
+      f.style.width = ""; f.style.height = "";
+      f.style.position = ""; f.style.left = ""; f.style.top = "";
+      f.style.aspectRatio = "";
+    }
+  }
+  function fitApply() {
+    var f = playerFrame();
+    if (!f) return;
+    var mode = FIT_MODES[fitIdx].id;
+    fitClear();
+    if (mode === "best") return;
+    var W = player.clientWidth, H = player.clientHeight;
+    if (!W || !H) return;
+    if (mode === "169" || mode === "43") {
+      var ar = mode === "169" ? 16 / 9 : 4 / 3;
+      var w, h;
+      if (W / H > ar) { h = H; w = H * ar; } else { w = W; h = W / ar; }
+      f.style.position = "absolute";
+      f.style.width = w + "px";
+      f.style.height = h + "px";
+      f.style.left = ((W - w) / 2) + "px";
+      f.style.top = ((H - h) / 2) + "px";
+      return;
+    }
+    /* Fit screen: tasveer frame ko poora bhare, kinare kat jayein */
+    var va = 16 / 9, iw, ih;
+    if (W / H > va) { iw = W; ih = W / va; } else { ih = H; iw = H * va; }
+    f.style.position = "absolute";
+    f.style.width = iw + "px";
+    f.style.height = ih + "px";
+    f.style.left = ((W - iw) / 2) + "px";
+    f.style.top = ((H - ih) / 2) + "px";
+  }
+  function fitReset() {
+    fitIdx = 0;
+    fitClear();
+    fitBtn.hidden = true;
+    fitToast.classList.remove("on");
+  }
+  function fitCycle() {
+    if (!rotated || !playerFrame()) return;
+    fitIdx = (fitIdx + 1) % FIT_MODES.length;
+    fitApply();
+    fitToast.textContent = FIT_MODES[fitIdx].label;
+    fitToast.classList.add("on");
+    clearTimeout(fitToastTimer);
+    fitToastTimer = setTimeout(function () { fitToast.classList.remove("on"); }, 900);
+  }
+  function rotateUnlock() {
+    if (screen.orientation && screen.orientation.unlock) {
+      try { screen.orientation.unlock(); } catch (e) {}
+    }
+  }
+  function rotateExit() {
+    rotated = false;
+    cssTurnPending = false;
+    player.classList.remove("rotated");
+    rotateUnlock();
+    fitReset();
+    if (fsElement() === player && document.exitFullscreen) {
+      var x = document.exitFullscreen();
+      if (x && x.catch) x.catch(function () {});
+    }
+  }
+  function rotateCssOn() {
+    if (!rotated) return;
+    if (fsElement()) {
+      cssTurnPending = true;
+      if (document.exitFullscreen) {
+        var x = document.exitFullscreen();
+        if (x && x.catch) x.catch(function () {});
+      }
+      setTimeout(function () {
+        cssTurnPending = false;
+        if (rotated) { player.classList.add("rotated"); fitApply(); }
+      }, 120);
+    } else {
+      player.classList.add("rotated");
+      fitApply();
+    }
+  }
+  function rotateToggle() {
+    if (rotated) { rotateExit(); return; }
+    if (!playerFrame()) return;
+    rotated = true;
+    fitBtn.hidden = false;
+    var req = player.requestFullscreen || player.webkitRequestFullscreen;
+    if (!req) { rotateCssOn(); return; }
+    var r;
+    try { r = req.call(player); } catch (e) { rotateCssOn(); return; }
+    function afterFs() {
+      if (!rotated) return;
+      if (!fsElement()) { rotateCssOn(); return; }
+      fitApply();
+      if (window.innerWidth >= window.innerHeight) return;
+      if (screen.orientation && screen.orientation.lock) {
+        var lp;
+        try { lp = screen.orientation.lock("landscape"); }
+        catch (e) { rotateCssOn(); return; }
+        if (lp && lp.catch) lp.catch(function () { rotateCssOn(); });
+      } else {
+        rotateCssOn();
+      }
+    }
+    if (r && r.then) r.then(afterFs).catch(function () { rotateCssOn(); });
+    else setTimeout(afterFs, 60);
+  }
+  rotateBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    rotateToggle();
+  });
+  fitBtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    fitCycle();
+  });
+  /* System ke back/Esc se fullscreen band ho to Rotate bhi band */
+  function fsRestoreCheck() {
+    if (cssTurnPending) return;
+    if (rotated && !fsElement() && !player.classList.contains("rotated")) {
+      rotated = false;
+      rotateUnlock();
+      fitReset();
+    } else if (rotated) {
+      setTimeout(fitApply, 120);
+    }
+  }
+  document.addEventListener("fullscreenchange", fsRestoreCheck);
+  document.addEventListener("webkitfullscreenchange", fsRestoreCheck);
+  window.addEventListener("resize", function () {
+    if (rotated) fitApply();
+  });
+
+  function openPlayer(id, title, sub) {
+    /* nayi film/episode: Rotate band, zoom wapas Best fit */
+    if (rotated) rotateExit(); else fitReset();
+    playerTitle.textContent = title;
+    playerSub.textContent = sub;
+    var old = playerFrame();
+    if (old) old.remove();
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+    f.title = title;
+    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    player.insertBefore(f, rotateBtn);
+    /* saari film/episode chaudi (16:9) hain, isliye Rotate dikhega */
+    rotateBtn.hidden = false;
+    fitBtn.hidden = true;
+    playerWrap.classList.add("open");
+    playerWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function closePlayer() {
+    if (rotated) rotateExit(); else fitReset();
+    var f = playerFrame();
+    if (f) f.remove();
+    rotateBtn.hidden = true;
+    fitBtn.hidden = true;
+    playerWrap.classList.remove("open");
+  }
+  function closeEpisodes() {
+    episodesWrap.classList.remove("open");
+    epList.innerHTML = "";
+  }
+
+  function openEpisodes(series) {
+    epSeriesName.textContent = series.name;
+    epSeriesSub.textContent = series.episodes.length + " episode · HD" + (series.isNew ? " · Nayi series" : "");
+    epList.innerHTML = "";
+    series.episodes.forEach(function (ep) {
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "ep-row";
+      var label = ep.ep != null ? "Episode " + ep.ep : ep.title;
+      row.innerHTML =
+        '<span class="ep-num">' + esc(ep.ep != null ? ep.ep : "▶") + "</span>" +
+        '<span class="ep-name">' + esc(label) + "</span>" +
+        '<span class="ep-play">' + playIcon() + "</span>";
+      row.addEventListener("click", function () {
+        var rows = epList.querySelectorAll(".ep-row");
+        for (var j = 0; j < rows.length; j++) rows[j].classList.remove("selected");
+        row.classList.add("selected");
+        openPlayer(ep.id, series.name + (ep.ep != null ? " — Episode " + ep.ep : ""), "HD · Web Series");
+      });
+      epList.appendChild(row);
+    });
+    episodesWrap.classList.add("open");
+    episodesWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function filteredMovies() {
+    var q = query.trim().toLowerCase();
+    return DATA.movies.filter(function (m) {
+      if (genre !== "All" && m.genre !== genre) return false;
+      if (q && m.title.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+  function filteredSeries() {
+    var q = query.trim().toLowerCase();
+    if (!q) return DATA.series;
+    return DATA.series.filter(function (s) { return s.name.toLowerCase().indexOf(q) !== -1; });
+  }
+
+  function movieCard(m) {
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    card.setAttribute("aria-label", m.title);
+    var meta = [];
+    if (m.year) meta.push("<span>" + esc(m.year) + "</span>");
+    meta.push('<span class="hd-text">HD</span>');
+    if (m.genre) meta.push("<span>" + esc(m.genre) + "</span>");
+    card.innerHTML =
+      '<div class="poster">' +
+        '<img loading="lazy" alt="" src="' + thumb(m.id) + '" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + m.id + '/hqdefault.jpg\'" />' +
+        '<div class="poster-shade"></div>' +
+        (m.isNew ? '<span class="new-chip">NAYI</span>' : "") +
+        '<span class="hd-chip">HD</span>' +
+        '<span class="poster-play">' + playIcon() + "</span>" +
+      "</div>" +
+      '<div class="card-name">' + esc(m.title) + "</div>" +
+      '<div class="card-meta">' + meta.join('<span class="dot">•</span>') + "</div>";
+    card.addEventListener("click", function () {
+      closeEpisodes();
+      openPlayer(m.id, m.title, (m.year ? m.year + " · " : "") + "HD Movie" + (m.genre ? " · " + m.genre : ""));
+    });
+    return card;
+  }
+
+  function seriesCard(s) {
+    var first = { id: s.poster || s.episodes[0].id };
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    card.setAttribute("aria-label", s.name);
+    card.innerHTML =
+      '<div class="poster">' +
+        '<img loading="lazy" alt="" src="' + thumb(first.id) + '" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + first.id + '/hqdefault.jpg\'" />' +
+        '<div class="poster-shade"></div>' +
+        (s.isNew ? '<span class="new-chip">NAYI</span>' : "") +
+        '<span class="hd-chip">HD</span>' +
+        '<span class="poster-play">' + playIcon() + "</span>" +
+      "</div>" +
+      '<div class="card-name">' + esc(s.name) + "</div>" +
+      '<div class="card-meta"><span>' + s.episodes.length + ' episode</span><span class="dot">•</span><span class="hd-text">HD</span></div>';
+    card.addEventListener("click", function () {
+      closePlayer();
+      openEpisodes(s);
+    });
+    return card;
+  }
+
+  function render() {
+    grid.innerHTML = "";
+    var list = mode === "movies" ? filteredMovies() : filteredSeries();
+    sectionTitle.textContent = mode === "movies" ? "HD Movies" : "Web Series";
+    sectionCount.textContent = mode === "movies"
+      ? list.length + " film"
+      : list.length + " series · " + list.reduce(function (a, s) { return a + s.episodes.length; }, 0) + " episode";
+    genreChips.style.display = mode === "movies" ? "flex" : "none";
+    var slice = list.slice(0, shown);
+    slice.forEach(function (item) {
+      grid.appendChild(mode === "movies" ? movieCard(item) : seriesCard(item));
+    });
+    if (!list.length) {
+      emptyNote.hidden = false;
+      emptyNote.textContent = query
+        ? "“" + query + "” naam ki koi " + (mode === "movies" ? "film" : "series") + " nahi mili. Naam thoda badal kar likho."
+        : "Abhi yahan kuch nahi hai.";
+    } else {
+      emptyNote.hidden = true;
+    }
+    moreBtn.hidden = list.length <= shown;
+    if (!moreBtn.hidden) {
+      moreBtn.textContent = "Aur dikhao (" + (list.length - shown) + " aur)";
+    }
+  }
+
+  function buildChips() {
+    var genres = ["All"];
+    DATA.movies.forEach(function (m) {
+      if (m.genre && genres.indexOf(m.genre) === -1) genres.push(m.genre);
+    });
+    genreChips.innerHTML = "";
+    genres.forEach(function (g) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (g === genre ? " active" : "");
+      b.textContent = g === "All" ? "Sab film" : g;
+      b.addEventListener("click", function () {
+        genre = g;
+        shown = PAGE;
+        var chips = genreChips.querySelectorAll(".chip");
+        for (var i = 0; i < chips.length; i++) chips[i].classList.remove("active");
+        b.classList.add("active");
+        render();
+      });
+      genreChips.appendChild(b);
+    });
+  }
+
+  function setMode(next) {
+    mode = next;
+    shown = PAGE;
+    tabMovies.classList.toggle("active", mode === "movies");
+    tabSeries.classList.toggle("active", mode === "series");
+    tabMovies.setAttribute("aria-pressed", mode === "movies" ? "true" : "false");
+    tabSeries.setAttribute("aria-pressed", mode === "series" ? "true" : "false");
+    closePlayer();
+    closeEpisodes();
+    showMain(mode);
+    render();
+  }
+
+
+  /* ---------- Feed page: sirf jankari wali post ----------
+     Shiva order 2026-12-16: Muse Feed jaisi jankari post,
+     roz subah 6 se raat 11 tak har ghante ek nayi post,
+     India ke samay (Asia/Kolkata) se, phone kahin ka bhi ho.
+     Post bank feed-posts.json me hai; jis post ka samay abhi
+     nahi aaya wo nahi dikhti, nayi sabse upar rehti hai. */
+  var JK_START = Date.UTC(2026, 11, 16, 0, 30); /* 16 Dec 2026 subah 6 baje IST */
+  var JK_PER_DAY = 18; /* subah 6 se raat 11 tak, har ghante */
+  var JK_COLORS = {
+    "SAVDHANI": ["#c4000f", "linear-gradient(120deg,#8f000b,#e50914)"],
+    "MOBILE": ["#0b6bcb", "linear-gradient(120deg,#083f7d,#0b84e8)"],
+    "PAISA": ["#b26a00", "linear-gradient(120deg,#7a4700,#e08a00)"],
+    "SEHAT": ["#c2185b", "linear-gradient(120deg,#7d0f3a,#e83e7e)"],
+    "GHAR": ["#0e7a4d", "linear-gradient(120deg,#06402a,#12a866)"],
+    "ANGREZI": ["#00695c", "linear-gradient(120deg,#003d35,#00917c)"],
+    "PADHAI": ["#3949ab", "linear-gradient(120deg,#1d2766,#4a5fd0)"],
+    "TAKNEEK": ["#6d28c9", "linear-gradient(120deg,#47157f,#8b3fe0)"],
+    "PRAKRITI": ["#2e7d32", "linear-gradient(120deg,#14401a,#3fa34d)"],
+    "ITIHAAS": ["#8d5a2b", "linear-gradient(120deg,#4d2f12,#b07a3f)"],
+    "DATA": ["#6d28c9", "linear-gradient(120deg,#47157f,#8b3fe0)"],
+    "BATTERY": ["#0e7a4d", "linear-gradient(120deg,#06402a,#12a866)"],
+    "AAJ KA DIN": ["#3949ab", "linear-gradient(120deg,#1d2766,#4a5fd0)"]
+  };
+  var JK_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var JK_DAYS = ["Ravivaar","Somvaar","Mangalvaar","Budhvaar","Guruvaar","Shukravaar","Shanivaar"];
+  var jkPosts = [];
+  var jkFilter = "Sab";
+  var jkShownCount = -1;
+  var feedChips = document.getElementById("feedChips");
+  var feedEmpty = document.getElementById("feedEmpty");
+  var feedEnd = document.getElementById("feedEnd");
+  var feedSub = document.getElementById("feedSub");
+
+  function jkSlotTime(i) {
+    var day = Math.floor(i / JK_PER_DAY);
+    var hour = i % JK_PER_DAY;
+    return JK_START + day * 86400000 + hour * 3600000;
+  }
+  function jkIstParts(t) {
+    var parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", weekday: "short",
+      day: "numeric", month: "numeric", year: "numeric",
+      hour: "numeric", minute: "2-digit", hour12: true
+    }).formatToParts(new Date(t));
+    var o = {};
+    parts.forEach(function (x) { o[x.type] = x.value; });
+    return o;
+  }
+  function jkWhen(t) {
+    var o = jkIstParts(t);
+    var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+    return JK_DAYS[wd] + ", " + o.day + " " + JK_MONTHS[Number(o.month) - 1] + " " + o.year +
+      " · " + o.hour + ":" + o.minute + " " + String(o.dayPeriod || "").toUpperCase();
+  }
+  function jkColor(tag) {
+    return JK_COLORS[tag] || ["#444444", "linear-gradient(120deg,#222222,#555555)"];
+  }
+  function jkBanner(p) {
+    return '<div class="jk-banner" style="background:' + jkColor(p.tag)[1] + '">' +
+      '<div class="jk-big">' + esc(p.big) + '</div>' +
+      '<div class="jk-word">' + esc(p.word) + '</div></div>';
+  }
+  function jkVisible() {
+    var now = Date.now();
+    var out = [];
+    for (var i = 0; i < jkPosts.length; i++) {
+      if (jkSlotTime(i) <= now) out.push(i);
+    }
+    return out;
+  }
+  function jkRender() {
+    var vis = jkVisible();
+    jkShownCount = vis.length;
+    /* aaj ki taarikh upar */
+    var o = jkIstParts(Date.now());
+    var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+    feedSub.innerHTML = "<b>" + JK_DAYS[wd] + ", " + o.day + " " + JK_MONTHS[Number(o.month) - 1] +
+      " " + o.year + ".</b> Mobile, paisa, sehat aur savdhani ki kaam ki baatein — asaan bhasha me. " +
+      "<b>Har ghante nayi post</b> aati hai. Koi post dabao, poori jankari khul jayegi.";
+    /* filter button */
+    var tags = ["Sab"];
+    vis.forEach(function (i) {
+      if (tags.indexOf(jkPosts[i].tag) === -1) tags.push(jkPosts[i].tag);
+    });
+    if (tags.indexOf(jkFilter) === -1) jkFilter = "Sab";
+    feedChips.innerHTML = "";
+    tags.forEach(function (t) {
+      var c = document.createElement("button");
+      c.type = "button";
+      c.className = "feed-chip" + (t === jkFilter ? " on" : "");
+      c.textContent = t === "Sab" ? "Sab post" : t.charAt(0) + t.slice(1).toLowerCase();
+      c.addEventListener("click", function () {
+        jkFilter = t;
+        jkRender();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      feedChips.appendChild(c);
+    });
+    /* post, nayi sabse upar */
+    feedList.innerHTML = "";
+    var shown = 0;
+    for (var k = vis.length - 1; k >= 0; k--) {
+      (function (i) {
+        var p = jkPosts[i];
+        if (jkFilter !== "Sab" && p.tag !== jkFilter) return;
+        shown++;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "jk-post";
+        b.setAttribute("aria-label", p.title + " — poori jankari kholo");
+        b.innerHTML = jkBanner(p) +
+          '<div class="jk-body"><div class="jk-meta">' +
+          '<span class="jk-tag" style="background:' + jkColor(p.tag)[0] + '">' + esc(p.tag) + '</span>' +
+          '<span class="jk-date">' + esc(jkWhen(jkSlotTime(i))) + '</span></div>' +
+          '<h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
+          '<span class="jk-more">Poori jankari padho ' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>' +
+          '</span></div>';
+        b.addEventListener("click", function () { jkOpen(i); });
+        feedList.appendChild(b);
+      })(vis[k]);
+    }
+    feedEmpty.hidden = shown > 0;
+    /* agli post kab */
+    if (vis.length < jkPosts.length) {
+      feedEnd.innerHTML = "Bas, abhi itni hi post aayi hain.<br>Agli nayi post <b>" +
+        esc(jkWhen(jkSlotTime(vis.length))) + "</b> par aayegi.";
+    } else if (jkPosts.length) {
+      feedEnd.innerHTML = "Bas, abhi itni hi post hain.<br>Nayi post jald aayegi.";
+    } else {
+      feedEnd.textContent = "";
+    }
+  }
+  var jkWrap = document.getElementById("jkSheetWrap");
+  var jkSheet = document.getElementById("jkSheet");
+  var jkContent = document.getElementById("jkSheetContent");
+  function jkOpen(i) {
+    var p = jkPosts[i];
+    var steps = (p.steps || []).map(function (st, n) {
+      return '<li><span class="n">' + (n + 1) + '</span><span>' + st + '</span></li>';
+    }).join("");
+    jkContent.innerHTML = jkBanner(p) +
+      '<div class="jk-sheet-body"><div class="jk-meta">' +
+      '<span class="jk-tag" style="background:' + jkColor(p.tag)[0] + '">' + esc(p.tag) + '</span>' +
+      '<span class="jk-date">' + esc(jkWhen(jkSlotTime(i))) + '</span></div>' +
+      '<h3>' + esc(p.title) + '</h3>' +
+      '<p class="jk-lead">' + esc(p.text) + '</p>' +
+      '<ol class="jk-steps">' + steps + '</ol>' +
+      '<button class="jk-band" type="button" id="jkBand">Band karo</button></div>';
+    jkWrap.classList.add("open");
+    jkSheet.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+    document.getElementById("jkBand").addEventListener("click", jkClose);
+  }
+  function jkClose() {
+    jkWrap.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("jkClose").addEventListener("click", jkClose);
+  document.getElementById("jkBackdrop").addEventListener("click", jkClose);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && jkWrap.classList.contains("open")) jkClose();
+  });
+  function jkLoad() {
+    fetch("feed-posts.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("feed"); return r.json(); })
+      .then(function (d) {
+        jkPosts = (d && d.posts) || [];
+        jkRender();
+      })
+      .catch(function () {
+        feedEmpty.hidden = false;
+        feedEmpty.textContent = "Jankari load nahi hui. Page dobara kholo.";
+      });
+  }
+  /* har minute dekho: nayi post ka samay aa gaya ho to khud jud jaye */
+  setInterval(function () {
+    if (jkPosts.length && jkVisible().length !== jkShownCount) jkRender();
+  }, 60000);
+
+  function syncBottom(name) {
+    view = name;
+    for (var i = 0; i < navBtns.length; i++) {
+      navBtns[i].classList.toggle("active", navBtns[i].getAttribute("data-nav") === name);
+    }
+  }
+  function showMain(name) {
+    feedSection.hidden = true;
+    searchRow.hidden = false;
+    topTabs.hidden = false;
+    mainSection.hidden = false;
+    siteFooter.hidden = false;
+    syncBottom(name);
+  }
+  function showFeed() {
+    closePlayer();
+    closeEpisodes();
+    searchRow.hidden = true;
+    topTabs.hidden = true;
+    genreChips.style.display = "none";
+    mainSection.hidden = true;
+    siteFooter.hidden = true;
+    feedSection.hidden = false;
+    syncBottom("feed");
+    if (jkPosts.length) jkRender();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  for (var nb = 0; nb < navBtns.length; nb++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var name = btn.getAttribute("data-nav");
+        if (name === "feed") { showFeed(); return; }
+        if (name === "home") {
+          query = "";
+          searchInput.value = "";
+          genre = "All";
+          buildChips();
+          setMode("movies");
+          syncBottom("home");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        setMode(name);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })(navBtns[nb]);
+  }
+
+  tabMovies.addEventListener("click", function () { setMode("movies"); });
+  tabSeries.addEventListener("click", function () { setMode("series"); });
+  moreBtn.addEventListener("click", function () { shown += PAGE; render(); });
+  var searchTimer = null;
+  searchInput.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      query = searchInput.value;
+      shown = PAGE;
+      render();
+    }, 180);
+  });
+  document.getElementById("playerClose").addEventListener("click", closePlayer);
+  document.getElementById("epClose").addEventListener("click", closeEpisodes);
+
+  jkLoad();
+  fetch("data.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("data"); return r.json(); })
+    .then(function (d) {
+      DATA = d;
+      buildChips();
+      render();
+    })
+    .catch(function () {
+      sectionCount.textContent = "";
+      emptyNote.hidden = false;
+      emptyNote.textContent = "Film ki list load nahi hui. Page dobara kholo.";
+    });
+})();
+</script>
+
+<script>
+/* sync 380: ginti ka halka signal (Shiva order) — ek phone din me
+   ek baar, sheher/desh server par judta hai, naam kabhi nahi.
+   Fail ho jaye to page/chat par koi asar nahi. */
+(function(){
+  try{
+    var SITE = "ktv";
+    var today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+    if (window.localStorage.getItem("fgGintiDay_" + SITE) === today) return;
+    window.localStorage.setItem("fgGintiDay_" + SITE, today);
+    var t = window.localStorage.getItem("fgGintiToken") || "";
+    if (!t || t.length < 16){
+      t = "gt" + Date.now().toString(36) + Math.random().toString(36).slice(2) +
+          Math.random().toString(36).slice(2);
+      window.localStorage.setItem("fgGintiToken", t);
+    }
+    var src = "Seedha link / pata nahi";
+    try{
+      var host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : "";
+      if (/google/.test(host)) src = "Google";
+      else if (/whatsapp|wa\.me/.test(host)) src = "WhatsApp";
+      else if (/instagram/.test(host)) src = "Instagram";
+      else if (/facebook/.test(host)) src = "Facebook";
+      else if (/youtube|youtu\.be/.test(host)) src = "YouTube";
+      else if (host && host !== window.location.hostname) src = "Doosri jagah";
+    }catch(e){}
+    setTimeout(function(){
+      try{
+        fetch("https://fashion-website-theta-taupe.vercel.app/api/reels?action=visit", {
+          method: "POST", mode: "no-cors", keepalive: true,
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ token: t, site: SITE, source: src })
+        }).catch(function(){});
+      }catch(e){}
+    }, 1500);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
