@@ -236,8 +236,8 @@
   .kh-cat { display: inline-block; color: #e50914; font-size: 12.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 8px; }
   .kh-post h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.24; font-weight: 750; letter-spacing: -.015em; color: #0a0a0c; overflow-wrap: anywhere; }
   .kh-sum { margin: 0 0 14px; font-size: 16px; line-height: 1.52; color: #3d3d44; }
-  .kh-media { border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #ddd; }
-  .kh-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .kh-media { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #ddd; }
+  .kh-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .kh-colour { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 20px; color: #fff; }
   .kh-colour .big { font-size: clamp(28px, 8vw, 40px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-shadow: 0 2px 14px rgba(0,0,0,.25); overflow-wrap: anywhere; }
   .kh-colour .small { margin-top: 6px; font-size: clamp(15px, 4.4vw, 19px); font-weight: 600; opacity: .92; }
@@ -863,14 +863,16 @@
   var KH_DISLIKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2v11"/><path d="M17 13l-4.2 7.2c-1.6 0-2.8-1.2-2.8-2.8L10.6 13H4a2 2 0 0 1-2-2.4L3.2 4.4A2 2 0 0 1 5.2 3H17"/></svg>';
   var KH_CHAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>';
   function khMedia(it) {
-    if (it.image) {
-      return '<div class="kh-media"><img src="' + esc(it.image) + '" alt="" loading="lazy" ' +
-        'onerror="this.parentNode.style.display=\'none\'" /></div>';
-    }
     var bg = KH_COLORS[it.cat] || "linear-gradient(120deg,#222222,#555555)";
-    return '<div class="kh-media"><div class="kh-colour" style="background:' + bg + '">' +
+    var card = '<div class="kh-colour" style="background:' + bg + '">' +
       '<div class="big">' + esc(it.cat.charAt(0) + it.cat.slice(1).toLowerCase()) + '</div>' +
-      '<div class="small">K TV</div></div></div>';
+      '<div class="small">K TV</div></div>';
+    if (it.image) {
+      /* Photo upar, rang wala card neeche — photo na khule to card dikhe */
+      return '<div class="kh-media">' + card + '<img src="' + esc(it.image) + '" alt="" loading="lazy" ' +
+        'referrerpolicy="no-referrer" onerror="this.remove()" /></div>';
+    }
+    return '<div class="kh-media">' + card + '</div>';
   }
   function khRender() {
     var o = khIstParts(Date.now());

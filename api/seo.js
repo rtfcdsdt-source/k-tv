@@ -141,7 +141,7 @@ module.exports = async (req, res) => {
       day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" });
     const paras = String(post.body || post.summary || "").split(/\n\n+/).filter(function (x) { return x.trim(); });
     const media = post.image
-      ? "<div class=\"card\" style=\"padding:0\"><img src=\"" + esc(post.image) + "\" alt=\"" + esc(post.title) + "\" /></div>"
+      ? "<div class=\"card\" style=\"padding:0\"><img src=\"" + esc(post.image) + "\" alt=\"" + esc(post.title) + "\" referrerpolicy=\"no-referrer\" /></div>"
       : "<div class=\"card\">" + esc(post.cat || "Khabar") + "</div>";
     const body = "<span class=\"cat\">" + esc(post.cat || "Khabar") + "</span>" +
       "<h1>" + esc(post.title) + "</h1>" +
