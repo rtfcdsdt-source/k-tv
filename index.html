@@ -867,17 +867,31 @@
   var KH_LIKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 22V11"/><path d="M7 11l4.2-7.2c1.6 0 2.8 1.2 2.8 2.8L13.4 11H20a2 2 0 0 1 2 2.4l-1.2 6.2A2 2 0 0 1 18.8 21H7"/></svg>';
   var KH_DISLIKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2v11"/><path d="M17 13l-4.2 7.2c-1.6 0-2.8-1.2-2.8-2.8L10.6 13H4a2 2 0 0 1-2-2.4L3.2 4.4A2 2 0 0 1 5.2 3H17"/></svg>';
   var KH_CHAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>';
+  /* Apni banayi photo ka sangrah (Shiva order 2026-12-17):
+     pehle khabar ki asli badi photo, wo na mile ya na khule
+     (kuch site photo rok deti hain) to vishay se milti apni
+     photo. Galat photo kabhi nahi — Ramayana wali sirf
+     Ramayana khabar par, phone wali sirf phone/takneek par. */
+  function khApniPhoto(it) {
+    var t = String(it.title || "").toLowerCase();
+    var cat = String(it.cat || "").toUpperCase();
+    if (/ramayana|ramayan/.test(t)) return "/feed-photos/ramayana.jpg";
+    if (/phone|mobile|smartphone|vivo|samsung|iphone|oneplus|realme|redmi|oppo|pixel/.test(t) ||
+        cat.indexOf("TAKNEEK") !== -1 || cat.indexOf("COMPANY") !== -1) return "/feed-photos/phone.jpg";
+    if (cat.indexOf("CRICKET") !== -1 || cat.indexOf("KHEL") !== -1) return "/feed-photos/cricket.jpg";
+    return "/feed-photos/bharat.jpg";
+  }
   function khMedia(it) {
     var bg = KH_COLORS[it.cat] || "linear-gradient(120deg,#222222,#555555)";
     var card = '<div class="kh-colour" style="background:' + bg + '">' +
       '<div class="big">' + esc(it.cat.charAt(0) + it.cat.slice(1).toLowerCase()) + '</div>' +
       '<div class="small">K TV</div></div>';
-    if (it.image) {
-      /* Photo upar, rang wala card neeche — photo na khule to card dikhe */
-      return '<div class="kh-media">' + card + '<img src="' + esc(it.image) + '" alt="" loading="lazy" ' +
-        'referrerpolicy="no-referrer" onerror="this.remove()" /></div>';
-    }
-    return '<div class="kh-media">' + card + '</div>';
+    var apni = khApniPhoto(it);
+    var src = it.image || apni;
+    /* Asli photo na khule to apni photo, wo bhi na khule to rang card */
+    return '<div class="kh-media">' + card + '<img src="' + esc(src) + '" alt="" loading="lazy" ' +
+      'referrerpolicy="no-referrer" data-apni="' + esc(apni) + '" ' +
+      'onerror="if(this.src.indexOf(this.dataset.apni)===-1){this.src=this.dataset.apni}else{this.remove()}" /></div>';
   }
   function khRender() {
     if (KH_UPAR_DIKHAO) {

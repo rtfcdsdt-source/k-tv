@@ -14,6 +14,10 @@
       "destination": "/api/seo?type=khabar&id=:id"
     },
     {
+      "source": "/feed-photos/:id.jpg",
+      "destination": "/api/seo?type=photo&id=:id"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/seo?type=sitemap"
     },

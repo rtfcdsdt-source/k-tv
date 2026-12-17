@@ -3,6 +3,7 @@
 // post ka alag server page + sitemap, taaki Google page padh sake.
 // Data wahi data.json hai jo site chalati hai.
 const DATA = require("../data.json");
+const FEED_PHOTOS = require("./feed-photos-data.js");
 const BASE = "https://k-tv-phi.vercel.app";
 function esc(s) {
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -52,6 +53,15 @@ module.exports = async (req, res) => {
   const u = new URL(req.url, "http://localhost");
   const type = u.searchParams.get("type") || "";
   const id = u.searchParams.get("id") || "";
+  if (type === "photo") {
+    // Apni banayi Feed photo sangrah: /feed-photos/<naam>.jpg
+    const b64 = FEED_PHOTOS[id];
+    if (!b64) { res.status(404).send("Photo nahi mili"); return; }
+    res.setHeader("Content-Type", "image/jpeg");
+    res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+    res.status(200).send(Buffer.from(b64, "base64"));
+    return;
+  }
   if (type === "sitemap") {
     let xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
     xml += "<url><loc>" + BASE + "/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n";
@@ -140,9 +150,19 @@ module.exports = async (req, res) => {
     const when = new Date(post.time).toLocaleString("en-IN", { timeZone: "Asia/Kolkata",
       day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit" });
     const paras = String(post.body || post.summary || "").split(/\n\n+/).filter(function (x) { return x.trim(); });
-    const media = post.image
-      ? "<div class=\"card\" style=\"padding:0\"><img src=\"" + esc(post.image) + "\" alt=\"" + esc(post.title) + "\" referrerpolicy=\"no-referrer\" /></div>"
-      : "<div class=\"card\">" + esc(post.cat || "Khabar") + "</div>";
+    // Apni banayi photo ka sangrah (Shiva order 2026-12-17): asli
+    // photo na ho, ya photo wali site rok de (NDTV photo 403 deti
+    // hai), to vishay se milti apni photo — Google page par bhi.
+    const tLow = String(post.title || "").toLowerCase();
+    const catUp = String(post.cat || "").toUpperCase();
+    let apni = BASE + "/feed-photos/bharat.jpg";
+    if (/ramayana|ramayan/.test(tLow)) apni = BASE + "/feed-photos/ramayana.jpg";
+    else if (/phone|mobile|smartphone|vivo|samsung|iphone|oneplus|realme|redmi|oppo|pixel/.test(tLow) ||
+        catUp.indexOf("TAKNEEK") !== -1 || catUp.indexOf("COMPANY") !== -1) apni = BASE + "/feed-photos/phone.jpg";
+    else if (catUp.indexOf("CRICKET") !== -1 || catUp.indexOf("KHEL") !== -1) apni = BASE + "/feed-photos/cricket.jpg";
+    const photo = (post.image && !/ndtvimg\.com/i.test(post.image)) ? post.image : apni;
+    const media = "<div class=\"card\" style=\"padding:0\"><img src=\"" + esc(photo) + "\" alt=\"" +
+      esc(post.title) + "\" referrerpolicy=\"no-referrer\" onerror=\"this.onerror=null;this.src='" + apni + "'\" /></div>";
     const body = "<span class=\"cat\">" + esc(post.cat || "Khabar") + "</span>" +
       "<h1>" + esc(post.title) + "</h1>" +
       "<p class=\"meta\"><b>K TV</b> · " + esc(when) + "</p>" + media +
@@ -151,13 +171,13 @@ module.exports = async (req, res) => {
       "<a href=\"" + esc(post.link) + "\" rel=\"noopener noreferrer\">Asal khabar padho</a></p>" +
       "<a class=\"btn\" href=\"/\">K TV par aur khabar, film aur series dekho</a>";
     page(res, 200, post.title + " | K TV", post.summary, BASE + "/khabar/" + post.slug,
-      post.image || "", body, {
+      photo, body, {
         "@context": "https://schema.org", "@type": "NewsArticle", "headline": post.title,
         "description": post.summary, "datePublished": new Date(post.time).toISOString(),
         "author": { "@type": "Organization", "name": "K TV" },
         "publisher": { "@type": "Organization", "name": "K TV" },
         "mainEntityOfPage": BASE + "/khabar/" + post.slug, "inLanguage": "hi",
-        "image": post.image ? [post.image] : undefined
+        "image": [photo]
       }, true);
     return;
   }
