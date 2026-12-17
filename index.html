@@ -344,9 +344,11 @@
   <section id="feedSection" hidden aria-label="Feed">
     <div class="feed-head">
       <h2>Feed</h2>
-      <p id="feedSub"><b>Apni likhi khabar.</b> Duniya me jo ho raha hai, wahi khabar — lekin heading aur poori post K TV ke apne shabdon me. <b>Har ghante nayi post</b> aati hai.</p>
+      <!-- Shiva ke kehne par 2026-12-17 ko chhupaya gaya, code dormant hai.
+           Wapas laana ho to KH_UPAR_DIKHAO true karo aur hidden hatao. -->
+      <p id="feedSub" hidden><b>Apni likhi khabar.</b> Duniya me jo ho raha hai, wahi khabar — lekin heading aur poori post K TV ke apne shabdon me. <b>Har ghante nayi post</b> aati hai.</p>
     </div>
-    <div class="feed-chips" id="feedChips" role="group" aria-label="Khabar chunein"></div>
+    <div class="feed-chips" id="feedChips" role="group" aria-label="Khabar chunein" hidden></div>
     <button class="feed-newpill" id="feedPill" type="button" hidden>Nayi khabar aayi hai — upar dekho</button>
     <div class="feed-list" id="feedList"></div>
     <p class="feed-empty" id="feedEmpty" hidden>Is hisse me abhi koi khabar nahi hai.</p>
@@ -815,6 +817,9 @@
   var KH_DAYS = ["Ravivaar","Somvaar","Mangalvaar","Budhvaar","Guruvaar","Shukravaar","Shanivaar"];
   var khItems = [];
   var khFilter = "Sab";
+  /* Upar wali samjhane wali line aur vishay button: Shiva ke kehne par
+     band hain (2026-12-17). Wapas laana ho to true kar do. */
+  var KH_UPAR_DIKHAO = false;
   var khLoaded = false;
   var khLoading = false;
   var feedChips = document.getElementById("feedChips");
@@ -875,27 +880,31 @@
     return '<div class="kh-media">' + card + '</div>';
   }
   function khRender() {
-    var o = khIstParts(Date.now());
-    var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
-    feedSub.innerHTML = "<b>" + KH_DAYS[wd] + ", " + o.day + " " + KH_MONTHS[Number(o.month) - 1] +
-      " " + o.year + ".</b> <b>Apni likhi khabar.</b> Duniya me jo ho raha hai, wahi khabar — " +
-      "lekin heading aur poori post K TV ke apne shabdon me. <b>Har ghante nayi post</b> aati hai.";
-    var cats = ["Sab"];
-    khItems.forEach(function (it) { if (cats.indexOf(it.cat) === -1) cats.push(it.cat); });
-    if (cats.indexOf(khFilter) === -1) khFilter = "Sab";
-    feedChips.innerHTML = "";
-    cats.forEach(function (c) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "feed-chip" + (c === khFilter ? " on" : "");
-      b.textContent = c === "Sab" ? "Sab khabar" : c.charAt(0) + c.slice(1).toLowerCase();
-      b.addEventListener("click", function () {
-        khFilter = c;
-        khRender();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    if (KH_UPAR_DIKHAO) {
+      var o = khIstParts(Date.now());
+      var wd = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+      feedSub.innerHTML = "<b>" + KH_DAYS[wd] + ", " + o.day + " " + KH_MONTHS[Number(o.month) - 1] +
+        " " + o.year + ".</b> <b>Apni likhi khabar.</b> Duniya me jo ho raha hai, wahi khabar — " +
+        "lekin heading aur poori post K TV ke apne shabdon me. <b>Har ghante nayi post</b> aati hai.";
+      var cats = ["Sab"];
+      khItems.forEach(function (it) { if (cats.indexOf(it.cat) === -1) cats.push(it.cat); });
+      if (cats.indexOf(khFilter) === -1) khFilter = "Sab";
+      feedChips.innerHTML = "";
+      cats.forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "feed-chip" + (c === khFilter ? " on" : "");
+        b.textContent = c === "Sab" ? "Sab khabar" : c.charAt(0) + c.slice(1).toLowerCase();
+        b.addEventListener("click", function () {
+          khFilter = c;
+          khRender();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        feedChips.appendChild(b);
       });
-      feedChips.appendChild(b);
-    });
+    } else {
+      khFilter = "Sab";
+    }
     feedList.innerHTML = "";
     var react = khReact();
     var shown = 0;
