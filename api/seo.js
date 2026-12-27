@@ -62,6 +62,19 @@ module.exports = async (req, res) => {
     (DATA.movies || []).forEach(function (m) {
       xml += "<url><loc>" + BASE + "/film/" + m.id + "</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>\n";
     });
+    xml += "</urlset>\n";
+    res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+    res.setHeader("Content-Type", "application/xml; charset=utf-8");
+    res.status(200).send(xml);
+    return;
+  }
+  if (type === "film") {
+    const m = MOVIE_MAP[id];
+    if (!m) {
+      page(res, 404, "Film nahi mili — 1T", "Ye film 1T par nahi mili. HD movie aur web series ke liye home page kholo.",
+        BASE + "/", "", "<h1>Film nahi mili</h1><p>Ye film yahan nahi hai.</p><a class=\"btn\" href=\"/\">1T kholo</a>", null);
+      return;
+    }
     const name = m.title + (m.year ? " (" + m.year + ")" : "");
     const img = "https://i.ytimg.com/vi/" + m.id + "/hqdefault.jpg";
     const desc = name + " — HD movie 1T par dekho. 1T par sirf HD movie aur web series hai, 2,766 filmein aur 24 web series.";
