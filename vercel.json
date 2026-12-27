@@ -1,39 +1,19 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    {
-      "source": "/film/:id",
-      "destination": "/api/seo?type=film&id=:id"
-    },
-    {
-      "source": "/series/:id",
-      "destination": "/api/seo?type=series&id=:id"
-    },
-    {
-      "source": "/khabar/:id",
-      "destination": "/api/seo?type=khabar&id=:id"
-    },
-    {
-      "source": "/feed-photos/:id.jpg",
-      "destination": "/api/seo?type=photo&id=:id"
-    },
-    {
-      "source": "/sitemap.xml",
-      "destination": "/api/seo?type=sitemap"
-    },
-    {
-      "source": "/sawaal-jawab",
-      "destination": "/faq"
-    }
+    { "source": "/film/:id", "destination": "/api/seo" },
+    { "source": "/series/:id", "destination": "/api/seo" },
+    { "source": "/khabar/:id", "destination": "/api/seo" },
+    { "source": "/feed-photos/:id.jpg", "destination": "/api/seo" },
+    { "source": "/sitemap.xml", "destination": "/api/seo" },
+    { "source": "/sawaal-jawab", "destination": "/faq" }
   ],
   "headers": [
     {
-      "source": "/data.json",
+      "source": "/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=300, stale-while-revalidate=3600"
-        }
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]
